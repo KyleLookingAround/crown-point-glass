@@ -68,6 +68,14 @@ previewImage: /assets/photos/works-denton.jpg
 # cookie banner. Leave blank to switch stats off.
 goatcounter: ''
 
+# Google tag ID (starts GT-, G- or AW-). This is what lets Google Ads and
+# Google Analytics see visits, calls, WhatsApp taps and quote requests. It is
+# the same tag the previous website used, so the ads keep measuring. It only
+# loads on the real domain (not on preview copies), and it sets cookies only
+# if the visitor accepts them in the cookie bar. Blank switches it off, and
+# the cookie bar with it.
+googleTag: 'GT-TWTGS2M7'
+
 # ── Reviews ────────────────────────────────────────────────────────
 # The Star Reviews widget id the old site used. Leave blank to hide the
 # reviews section.

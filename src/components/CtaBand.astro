@@ -1,7 +1,8 @@
 ---
-/** Closing band on every page: free quote + emergency number. */
+/** Closing band on every page: the free-quote form beside the ways to ring us. */
 import Icon from './Icon.astro';
 import CallButtons from './CallButtons.astro';
+import QuoteForm from './QuoteForm.astro';
 import { getSettings, telHref } from '../lib/site';
 interface Props { heading?: string; body?: string }
 const s = await getSettings();
@@ -10,18 +11,19 @@ const {
   body = "Tell us what you need and we'll get straight back to you with honest advice and a free, no-obligation quote.",
 } = Astro.props;
 ---
-<section class="cta">
+<section class="cta" id="quote">
   <div class="wrap cta-inner">
     <div>
       <p class="label">Free · No obligation</p>
       <h2 class="h2">{heading}</h2>
       <p class="lede">{body}</p>
-      <CallButtons place="closing band" />
+      <CallButtons place="closing band" quote={false} />
+      <a class="sos-card sos-card-wide" href={telHref(s.emergencyPhone)} data-line="emergency" data-place="closing band">
+        <span class="sos-q">Need help right now? Call us</span>
+        <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
+        <span class="sos-meta">24/7 · {s.response.toLowerCase()}</span>
+      </a>
     </div>
-    <a class="sos-card" href={telHref(s.emergencyPhone)} data-line="emergency" data-place="closing band">
-      <span class="sos-q">Need help right now? Call us</span>
-      <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
-      <span class="sos-meta">24/7 · {s.response.toLowerCase()}</span>
-    </a>
+    <QuoteForm heading="Send us a message" compact />
   </div>
 </section>

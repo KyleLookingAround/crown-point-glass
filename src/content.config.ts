@@ -51,6 +51,7 @@ const settings = defineCollection({
     instagramHandle: z.string().optional(),
     previewImage: image,
     goatcounter: z.string().regex(/^[a-z0-9-]*$/, 'just the site code, e.g. "crownpointglass"').default(''),
+    googleTag: z.string().regex(/^((G|GT|AW)-[A-Z0-9]+)?$/, 'a Google tag ID such as GT-ABC123, G-ABC123 or AW-123456').default(''),
     starReviewsId: z.string().regex(/^[a-f0-9]*$/).default(''),
 
     guarantee: z.string(),

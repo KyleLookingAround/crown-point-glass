@@ -198,3 +198,18 @@ email or Google rankings.
 
 Nothing changes for visitors until DNS is switched. The current site keeps
 serving until then.
+
+## Quote form, Google tag and privacy page
+
+- **Quote form on every page.** The closing band of every page carries the
+  same form as the contact page (`src/components/QuoteForm.astro`). Until
+  `formEndpoint` is set in `content/settings.yml` it opens the visitor's email
+  app or WhatsApp with the message written out. Set `formEndpoint` to a form
+  service address and it sends directly instead.
+- **Google tag.** `googleTag` in `content/settings.yml` holds the tag ID the
+  previous website used. It loads only on the real domain, and stores cookies
+  only if the visitor accepts in the cookie bar (Google consent mode). It
+  reports `call_click`, `whatsapp_click`, `email_click` and `generate_lead`
+  events; the conversions in Google Ads need to be pointed at these.
+- **Privacy & cookies** (`/privacy/`) describes what the website does and
+  rewrites itself from the settings. The business should read it before launch.

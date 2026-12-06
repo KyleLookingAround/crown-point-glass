@@ -1,0 +1,56 @@
+---
+/**
+ * Privacy & cookies. This describes what the WEBSITE does, which follows from
+ * the settings (form, Google tag, reviews widget). It makes no promises about
+ * how the business handles enquiries afterwards: add those here once the
+ * business has confirmed them.
+ */
+import Base from '../../layouts/Base.astro';
+import { getSettings } from '../../lib/site';
+const s = await getSettings();
+---
+<Base
+  title={`Privacy & Cookies | ${s.name}`}
+  description={`How the ${s.name} website handles your details, and the cookies it uses.`}
+  path="/privacy/"
+>
+  <section class="page-hero page-hero-plain">
+    <div class="wrap">
+      <p class="label">The small print</p>
+      <h1 class="h1">Privacy &amp; cookies</h1>
+      <p class="hero-tag">What this website does with your details, in plain English.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap legal">
+      <h2 class="h3">Who we are</h2>
+      <p>This website belongs to {s.legalName}{s.companyNumber && <>, a company registered in England &amp; Wales (no. {s.companyNumber})</>}, based in {s.locality}.{s.email && <> You can contact us about your details at <a href={`mailto:${s.email}`}>{s.email}</a>.</>}</p>
+
+      <h2 class="h3">When you ask for a quote</h2>
+      {s.formEndpoint ? (
+        <p>The quote form asks for your name and phone number, and optionally your email, postcode or town, and a description of the job. When you press send, those details are sent to us through a form-handling service so that we can reply.</p>
+      ) : (
+        <p>The quote form asks for your name and phone number, and optionally your email, postcode or town, and a description of the job. The website does not store what you type. Pressing send opens your own email app or WhatsApp with the message written out, and it reaches us only when you send it from there.</p>
+      )}
+      <p>If you ring us or message us on WhatsApp, that goes through your phone and WhatsApp in the usual way.</p>
+
+      <h2 class="h3">Cookies and measuring visits</h2>
+      {s.googleTag ? (
+        <>
+          <p>We use a Google tag to see how many people visit, and whether our Google adverts lead to calls and enquiries. It stores cookies on your device only if you choose "Yes, that's fine" in the cookie bar. If you choose "No thanks", no cookies are stored.</p>
+          <p><button type="button" class="btn btn-line" data-consent-reopen>Change my cookie choice</button></p>
+        </>
+      ) : s.goatcounter ? (
+        <p>We count visits with GoatCounter, which uses no cookies and collects nothing that identifies you.</p>
+      ) : (
+        <p>This website sets no cookies and does not track visits.</p>
+      )}
+      {s.starReviewsId && <p>Our customer reviews are shown by Star Reviews, a separate company, whose widget loads from its own servers.</p>}
+      <p>The website is hosted by GitHub, which records visitors' IP addresses for security, as any web host does.</p>
+
+      <h2 class="h3">Your rights</h2>
+      <p>You can ask us for a copy of the details we hold about you, or ask us to correct or delete them.{s.email && <> Email <a href={`mailto:${s.email}`}>{s.email}</a>.</>} If you are unhappy with how your details have been handled, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+    </div>
+  </section>
+</Base>

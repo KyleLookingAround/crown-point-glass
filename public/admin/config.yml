@@ -43,6 +43,7 @@ collections:
           - { name: instagram, label: "Instagram URL", required: false, widget: string }
           - { name: instagramHandle, label: "Instagram handle", required: false, widget: string }
           - { name: previewImage, label: "Link-preview photo", hint: "Shown when the site is shared on WhatsApp/Facebook. Any photo — it's cropped automatically.", widget: image }
+          - { name: googleTag, label: "Google tag ID (Ads / Analytics)", hint: "Starts GT-, G- or AW-. Blank switches it off, and the cookie bar with it.", widget: string, required: false }
           - { name: goatcounter, label: "GoatCounter site code (visitor stats)", hint: "The 'xyz' in xyz.goatcounter.com. Blank switches stats off.", required: false, widget: string }
           - { name: starReviewsId, label: "Star Reviews widget id", hint: "Blank hides the reviews section.", required: false, widget: string }
           - { name: guarantee, label: "Guarantee (short)", widget: string }

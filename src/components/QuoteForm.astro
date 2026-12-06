@@ -1,0 +1,58 @@
+---
+/**
+ * The free-quote form. With `formEndpoint` set in settings.yml it sends the
+ * enquiry straight to the business; without one it writes the message out
+ * and opens the customer's email app or WhatsApp. One per page.
+ */
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { getSettings, waHref } from '../lib/site';
+interface Props { heading?: string; compact?: boolean }
+const { heading, compact = false } = Astro.props;
+const s = await getSettings();
+const c = (await getEntry('contact', 'main'))!.data;
+const waDigits = s.whatsapp ? waHref(s.whatsapp).replace('https://wa.me/', '') : '';
+// Without JS and without an endpoint the form falls back to a plain mailto.
+const noJsAction = s.formEndpoint || (s.email ? `mailto:${s.email}` : '');
+---
+<form class="quote" data-quote aria-labelledby="quote-form"
+  action={noJsAction || undefined}
+  method="post"
+  enctype={s.formEndpoint ? undefined : 'text/plain'}
+  data-endpoint={s.formEndpoint || undefined}
+  data-email={s.email || undefined}
+  data-whatsapp={waDigits || undefined}>
+  <h2 class="h3" id="quote-form">{heading ?? c.formHeading}</h2>
+  <p class="quote-note">{c.formNote}</p>
+
+  <div class="field-row">
+    <label class="field"><span>Name <em>(required)</em></span><input name="name" autocomplete="name" required></label>
+    <label class="field"><span>Phone <em>(required)</em></span><input name="phone" type="tel" autocomplete="tel" required></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label>
+    <label class="field"><span>Postcode or town</span><input name="postcode" autocomplete="postal-code"></label>
+  </div>
+  <label class="field"><span>What do you need?</span>
+    <select name="need">
+      <option value="">Choose one…</option>
+      {c.needs.map((n) => <option>{n}</option>)}
+    </select>
+  </label>
+  <label class="field"><span>Tell us about the job</span><textarea name="message" rows={compact ? 3 : 5} placeholder="e.g. Misted unit in the back bedroom, roughly 900 × 1100mm"></textarea></label>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+  <div class="quote-send">
+    {s.formEndpoint ? (
+      <button class="btn btn-ink btn-lg" type="submit" value="form"><Icon name="arrow" />Send enquiry</button>
+    ) : (
+      <>
+        {s.email && <button class="btn btn-ink btn-lg" type="submit" value="email"><Icon name="mail" />Send by email</button>}
+        {s.whatsapp && <button class="btn btn-wa btn-lg" type="submit" value="whatsapp" hidden data-needs-js><Icon name="whatsapp" />Send on WhatsApp</button>}
+      </>
+    )}
+  </div>
+  {!s.formEndpoint && <p class="quote-fine" hidden data-needs-js>Opens your email app or WhatsApp with your message written out — just press send.</p>}
+  <p class="quote-done" data-done hidden tabindex="-1" role="status"><Icon name="check" />Thanks — we'll get back to you as soon as we can. If it's urgent, ring {s.phone}.</p>
+  <p class="quote-fail" data-fail hidden role="alert">Sorry, that didn't send. Please ring {s.phone} or WhatsApp us instead.</p>
+</form>

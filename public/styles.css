@@ -641,3 +641,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible { position: relativ
   .quote-send .btn { flex: 1 1 100%; }
 }
 .door-num { max-width: 100%; padding: 3px 0; overflow-wrap: anywhere; }
+
+/* closing band: contact options beside the quote form */
+.cta-inner { grid-template-columns: .9fr 1.1fr; align-items: start; }
+.cta .quote { background: var(--paper); border-top: 2px solid var(--ink); }
+.cta .sos-card-wide { max-width: 460px; }
+@media (max-width: 53.75em) { .cta-inner { grid-template-columns: 1fr; } }
+
+/* privacy page */
+.legal { max-width: 46rem; }
+.legal .h3 { margin-top: 1.8em; }
+.legal .h3:first-child { margin-top: 0; }
+.legal a { font-weight: 600; text-underline-offset: 3px; }
+
+/* cookie bar: only shown when a Google tag is set and no choice has been made */
+.consent { display: none; }
+.ask-consent .consent {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  position: fixed; z-index: 60; left: 16px; bottom: calc(var(--dock-h) + 16px); max-width: min(34rem, calc(100vw - 32px));
+  padding: 16px 18px; background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-lift);
+}
+.consent p { margin: 0; flex: 1 1 16rem; font-size: 1rem; color: var(--ink); }
+.consent a { font-weight: 600; }
+.consent-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media print { .consent { display: none !important; } }

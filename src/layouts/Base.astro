@@ -62,6 +62,26 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
 <meta name="twitter:image" content={ogImage}>
 <script type="application/ld+json" set:html={ldJson(businessLd(s, services))} />
 {ld.map((o) => <script type="application/ld+json" set:html={ldJson(o)} />)}
+{s.googleTag && (
+  /* Google tag, with consent mode: nothing is stored on the visitor's device
+     unless they accept in the cookie bar. Only loads on the real domain, so
+     preview copies don't pollute the figures. */
+  <script is:inline define:vars={{ tag: s.googleTag, host: new URL(s.url).hostname }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var live = location.hostname === host || location.hostname === 'www.' + host;
+    var choice = null; try { choice = localStorage.getItem('cpg-consent'); } catch (e) {}
+    var on = choice === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'default', { ad_storage: on, ad_user_data: on, ad_personalization: on, analytics_storage: on });
+    if (live) {
+      window.gtag = gtag;
+      gtag('js', new Date()); gtag('config', tag);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + tag; document.head.appendChild(s);
+      if (!choice) document.documentElement.classList.add('ask-consent');
+    }
+  </script>
+)}
 {s.goatcounter && (
   /* GoatCounter: privacy-friendly visitor counts, no cookies (so no banner) */
   <script is:inline async data-goatcounter={`https://${s.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
@@ -166,7 +186,7 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
   </div>
   <div class="wrap foot-base">
     <p>© {year} {s.legalName}{s.companyNumber && <> · Registered in England &amp; Wales no. {s.companyNumber}</>}</p>
-    <p><a href="/faq/">FAQ</a> · <a href="/contact/">Free quote</a></p>
+    <p><a href="/faq/">FAQ</a> · <a href="/contact/">Free quote</a> · <a href="/privacy/">Privacy &amp; cookies</a></p>
   </div>
 </footer>
 
@@ -181,6 +201,16 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
     <a class="wa-float" href={waHref(s.whatsapp)} target="_blank" rel="noopener" data-place="floating button">
       <Icon name="whatsapp" /><span>Message us on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></span>
     </a>
+  </div>
+)}
+
+{s.googleTag && (
+  <div class="consent" role="region" aria-label="Cookies" data-consent>
+    <p>Can we use cookies to measure visits and how our adverts are doing? <a href="/privacy/">Privacy &amp; cookies</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-ink btn-sm" data-consent-yes>Yes, that's fine</button>
+      <button type="button" class="btn btn-line btn-sm" data-consent-no>No thanks</button>
+    </div>
   </div>
 )}
 
