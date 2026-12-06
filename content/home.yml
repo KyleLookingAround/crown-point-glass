@@ -1,65 +1,78 @@
 # ════════════════════════════════════════════════════════════════════
 #  CROWN POINT GLASS · home page
+#  Every line here is taken from the business's own website. Keep it
+#  that way: don't add claims the business hasn't made.
 # ════════════════════════════════════════════════════════════════════
 
-# ── Hero ───────────────────────────────────────────────────────────
+# ── The two panels at the top ──────────────────────────────────────
+# Left (gold): the emergency line. Right: free quotes.
 hero:
-  kicker: "Glaziers · Glass manufacturers · Locksmiths"
-  line1: "Glass made"
-  line2: "in Denton."
-  line3: "Fitted right."
-  tagline: "Windows, doors, glazing and balustrades across Greater Manchester and Cheshire — made in our own works, fitted by our own team, and a 24/7 emergency line that actually gets answered."
-  image: /assets/photos/works-denton.jpg
-  imageAlt: "The Crown Point Glass team and vans outside the works in Denton"
+  emergency:
+    kicker: "24/7 emergency callouts"
+    heading: "Need help right now? Call us."
+    body: "If it's an emergency, don't fill in a form — pick up the phone. We'll be on site within the hour, any time of day or night, anywhere in the Manchester area."
+  quote:
+    kicker: "Free, no-obligation quotes"
+    heading: "Window, door & double glazing specialists in Greater Manchester"
+    body: "Whether it's a full installation, a fiddly repair or new glass, tell us what you need and we'll get straight back to you with honest advice and a free, no-obligation quote."
 
 # ── Four proof points under the hero ───────────────────────────────
 proof:
-  - { big: "1hr", label: "On site within the hour for emergencies, 24/7" }
-  - { big: "6yr", label: "Insurance-backed guarantee on windows & doors" }
-  - { big: "In-house", label: "Glass cut and made up in our own Denton works" }
-  - { big: "Free", label: "No-obligation quotes and site surveys" }
+  - { big: "On site within 1 hour", label: "24/7 emergency callouts" }
+  - { big: "6 year guarantee", label: "Insurance backed, on every window and door we fit" }
+  - { big: "Qualified & insured", label: "Fully qualified, fully insured tradesmen" }
+  - { big: "Free quotes", label: "No obligation" }
+
+# ── Who we are ─────────────────────────────────────────────────────
+intro:
+  kicker: "Trusted glass specialists"
+  heading: "First-class glass & glazing solutions at competitive prices"
+  body:
+    - "When your windows mist up, your door drops on its hinges or a pane gets smashed at 2am, you need a glazier who turns up, sorts it and leaves the job safe. That's exactly what Crown Point Glass has built its reputation on."
+    - "Based in Denton and covering the whole of Greater Manchester and Cheshire, we're a team of fully qualified, fully insured window and door specialists working across domestic, commercial and trade projects."
+  image: /assets/photos/works-denton.jpg
+  imageAlt: "The Crown Point Glass team and vans in Denton"
+  # the two small labels on the photo's measuring lines
+  labelTop: "Crown Point Glass · Denton"
+  labelSide: "Measured · manufactured · fitted"
 
 # ── Services section heading ───────────────────────────────────────
-servicesHeading: "Whatever's broken, sticking or misted up."
-servicesLede: "One firm for the glass, the frame and the lock — so nothing gets lost between a supplier, a fitter and a locksmith."
+servicesKicker: "Our expert solutions"
+servicesHeading: "Find the glass service you need"
 
-# ── Emergency band ─────────────────────────────────────────────────
-emergency:
-  kicker: "Smashed window? Break-in?"
-  heading: "Don't fill in a form. Ring us — we'll be there within the hour."
-  body: "Day, night, weekends and bank holidays. We board up, clear the glass, repair the lock and make the property safe — and because we make glass in-house, we can often replace the pane on the same visit."
-
-# ── The works ──────────────────────────────────────────────────────
+# ── Glass manufacturing ────────────────────────────────────────────
 works:
-  kicker: "Our works"
-  heading: "Most glaziers measure up, then wait on a supplier. We don't."
+  kicker: "Glass manufacturing"
+  heading: "Most glazing companies measure up, then wait on a supplier. We don't."
   body:
-    - "We manufacture glass at our own unit in Denton — single panes, double-glazed units, toughened, safety and security glass, cut to the millimetre."
-    - "That means faster repairs, odd sizes that aren't a problem, and one team from measure to fit. Trade customers are welcome too: supply only, one-off pieces or batch orders."
+    - "We manufacture glass in-house at our Denton base — which means made-to-measure units cut precisely to your specification, faster turnarounds on repairs and replacements, and no third-party delays holding up your job."
+    - "Whether you need a single pane cut to size, a replacement double glazed unit or a batch order for a trade project, we'll manufacture it to spec and — if you need us to — fit it as well. One call, one team, from measure to fit."
   image: /assets/photos/glass-manufacture.jpg
-  imageAlt: "Glass panels on the cutting table at the Crown Point Glass works"
+  imageAlt: "Glass manufacturing"
   image2: /assets/photos/shopfront-install.jpg
-  image2Alt: "Crown Point Glass fitters lifting a large shopfront pane into place"
+  image2Alt: "Fitters lifting a shopfront pane into place"
 
 # ── Who we work for ────────────────────────────────────────────────
 sectors:
-  - name: "Homeowners"
-    body: "Misted units, dropped doors, sticking handles, new composite doors, bi-folds and full-house double glazing."
-  - name: "Businesses"
-    body: "Shopfronts, toughened glass doors, office partitions and an out-of-hours number for when the worst happens."
+  - name: "Domestic"
+    body: "From fitting a full house of A-rated double glazing to replacing a single misted unit, no job is too big or too small."
+  - name: "Commercial"
+    body: "Shops, offices, schools or rental properties. We work around your schedule, keep the site tidy and get the job done to deadline."
   - name: "Trade"
-    body: "Made-to-measure glass and sealed units for glaziers, joiners, builders and property managers — supply only, priced for trade."
+    body: "Made-to-measure glass for glaziers, joiners, builders and property managers — manufactured to spec for one-off jobs or batch orders."
 
 # ── Why us ─────────────────────────────────────────────────────────
 why:
-  heading: "Anyone can promise a good job. We back ours up."
+  heading: "Anyone can promise a good job — we back ours up."
   body:
-    - "As an Assure certified installer, every window and door we fit comes with a 6 year insurance-backed guarantee. Our tradesmen are fully qualified and fully insured, and we keep you in the loop from the first call to the final clean-up."
-    - "We've earned our name one job at a time across Denton, Stockport, Manchester and Cheshire — from emergency misted-unit replacements in Cheadle to full window replacements in Oldham."
+    - "As an Assure certified installer, every window and door we fit comes with a 6 year insurance backed guarantee. Our tradesmen are fully qualified and fully insured, and we keep communication clear from your first call to the final clean-up, so you always know exactly where your project stands."
+    - "We've earned our name one job at a time across Denton, Stockport, Manchester and Cheshire. From emergency misted unit replacements in Cheadle to full window replacements in Oldham, the feedback tells the same story: prompt, professional, competitively priced and finished to a standard we're proud to put our name to."
 
+galleryHeading: "A look at our recent work"
 reviewsHeading: "What our customers say"
+areasHeading: "Based in Denton, covering Greater Manchester and Cheshire"
 
 # ── Closing call to action ─────────────────────────────────────────
 cta:
-  heading: "Get your free quote."
-  body: "Tell us what you need — sizes, a photo, what's gone wrong — and we'll come back with honest advice and a price. No pushy sales, no jargon."
+  heading: "Get your free quote today"
+  body: "Ready to sort your windows, doors or glazing? Get in touch for a free, no-obligation quote — or if it's an emergency, call us now and we'll be with you ASAP."

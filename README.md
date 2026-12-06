@@ -18,10 +18,12 @@ photo pipeline, visitor stats, swipe photo viewer and editor publish status.
 **Someone with a smashed window at 2am should find the number in under a
 second.** Everything else follows from that.
 
-- **The 24/7 number is impossible to miss.** It's in a full-width gold bar at
-  the top of every page (the whole bar is one big tap target), in a gold card
-  in the hero, in the emergency band and closing band, and on phones in a bar
-  fixed to the bottom of the screen with **Call 24/7** as its biggest button.
+- **The 24/7 number is impossible to miss.** The home page opens with two
+  panels: a gold one ("Need help right now? Call us.") with the number in
+  very large type, and a plain one for free quotes. The number is also in a
+  full-width gold bar at the top of every page (the whole bar is one big tap
+  target), in the closing band, and on phones in a bar fixed to the bottom of
+  the screen with **Call 24/7** as its biggest button.
   Gold is used for the emergency line **and nothing else**, so it's always the
   brightest thing on screen.
 - **Light, calm and readable:** white backgrounds, near-black text, 18px body
@@ -30,7 +32,8 @@ second.** Everything else follows from that.
   [axe](https://github.com/dequelabs/axe-core) checks report **zero
   violations** (WCAG 2.2 AA plus best practice) on every page, on desktop and
   phone.
-- **The emergency page** says what to do while you wait, in plain steps.
+- **WhatsApp everywhere:** a floating button on larger screens, a button in
+  the phone bar, and in the top panel.
 - **Real photos.** Every photo is a genuine Crown Point job, taken from the
   current website: installs, balustrades, the shopfront fit and the Denton
   works. The gallery has filters and a swipeable full-screen viewer.
@@ -47,15 +50,29 @@ second.** Everything else follows from that.
   `Glazier`/`Locksmith` business data, `Service` and breadcrumb data, and FAQ
   data. Link previews use a real photo cropped to 1200×630.
 - **Fast:** photos are converted to small WebP copies at build time (a phone
-  downloads about 30 KB per photo instead of the full-size original). There's one small script, and every page works
-  with JavaScript switched off.
+  downloads about 30 KB per photo instead of the full-size original). There's
+  one small script, and every page works with JavaScript switched off.
 
 ---
 
 ## Where the content came from
 
-From the business's current website (crownpointglass.co.uk, September 2026
-rebuild) and its Instagram, checked December 2026:
+**Nothing on the site is made up.** Every claim, heading and paragraph is
+taken from the business's current website (crownpointglass.co.uk, September
+2026 rebuild) or its Instagram, checked December 2026. Please keep it that
+way: only add something the business has said or confirmed.
+
+| Content | Source |
+|---|---|
+| Home page text | The live home page, plus lines from the emergency, contact and glass manufacturing pages |
+| The seven service pages | The matching live page for each (same web address) |
+| FAQ answers | Statements on the live service pages; nothing from the older site |
+| Areas (Denton, Stockport, Manchester, Cheadle, Oldham, Cheshire, Greater Manchester) | Named on the live site; Tameside from the Instagram hashtags |
+| Phone numbers, email, WhatsApp | The live site and Instagram |
+| Photos | The live site's gallery and pages. Captions only describe what's in the picture |
+| Company number 14725550 | Companies House |
+
+In short:
 
 - the phone numbers, the email address, WhatsApp, and the Denton base
 - the seven services and their wording
@@ -66,15 +83,16 @@ rebuild) and its Instagram, checked December 2026:
 
 ### Things to confirm before launch
 
-- **Street address.** The works (Unit 6, Denton, as on the sign in the team
-  photo) is shown as "Denton" only. To publish the full address, fill in
+- **Street address.** The business is shown as "Denton" only. To publish the full address, fill in
   `street` and `postcode` in `content/settings.yml`. The footer and Google
   data update automatically.
 - **Older claims taken out.** The previous version of this repo quoted figures
   from an older site that the current site no longer mentions: a £160 + VAT
   out-of-hours call-out charge, "no call-out charge on locksmith work",
   "Heritage composite doors only" and a three-week installation turnaround.
-  They've been left out so nothing out of date gets published. Add any that
+  They've been left out so nothing out of date gets published. The same goes
+  for older FAQ answers about payment methods, fitting items supplied by
+  someone else, and getting into a lock without replacing it. Add any that
   are still true to `content/faq.yml`.
 - **Reviews.** The old site's Star Reviews widget id is set
   (`starReviewsId`). The reviews section only appears once the widget has
@@ -119,9 +137,10 @@ went live, or whether the build failed (the old site then stays up).
 Web-sized copies are made automatically on every build (`scripts/images.mjs`,
 written to `public/assets/_w/`, not committed).
 
-### Visitor stats (optional)
+### Visitor stats (not switched on yet)
 
-Set `goatcounter` in `content/settings.yml` to a GoatCounter site code. You
+The site is ready for analytics but sends nothing until you turn it on. Set
+`goatcounter` in `content/settings.yml` to a GoatCounter site code. You
 then see page views **plus the actions that bring in work**: calls (24/7 line
 vs office, and where on the page they tapped), WhatsApps, emails, quote-form
 sends by job type, and photos viewed. No cookies, so no cookie banner.
@@ -172,9 +191,9 @@ public/
 `.github/workflows/deploy.yml` builds and publishes to **GitHub Pages** on
 every push to `main`. `ci.yml` runs the build on pull requests.
 
-1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. Point `crownpointglass.co.uk` at GitHub Pages in DNS. `public/CNAME`
-   already claims the domain.
+**[LAUNCH.md](LAUNCH.md) is the step-by-step checklist** for getting access
+to the domain and switching it from the old site to this one without losing
+email or Google rankings.
 
 Nothing changes for visitors until DNS is switched. The current site keeps
 serving until then.

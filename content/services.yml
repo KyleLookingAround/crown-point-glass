@@ -19,7 +19,7 @@ services:
     icon: emergency
     emergency: true
     card: "Boarding up, emergency glass and lock repairs after a break-in, storm or accident. On site within the hour."
-    image: /assets/photos/window-rear-reglaze.webp
+    image: /assets/photos/works-denton.jpg
     kicker: "On site within 1 hour"
     heading: "Emergency glazing, boarding up & repairs — day or night."
     seoTitle: "24/7 Emergency Glazier & Boarding Up Manchester"
@@ -53,13 +53,8 @@ services:
       - { title: "Fully qualified & insured", body: "Every job carried out by qualified, insured tradesmen." }
       - { title: "Honest pricing", body: "Fair prices even in a crisis, with no nasty surprises." }
     why: "When something goes wrong at 3am you need more than a promise — you need a team that actually turns up. Rapid response, calm professional service and workmanship that makes a property properly secure, not just patched up. We're the number to save before you need it."
-    photos: [emergency, windows]
+    photos: [commercial, works]
     # Shown in a box beside the number — plain safety advice for while you wait
-    whileYouWait:
-      - "Keep everyone, especially children and pets, away from the broken glass."
-      - "Don't try to pull out large shards still in the frame — leave that to us."
-      - "If you've been broken into, call the police on 999 first if anyone is still there, or 101 afterwards for a crime number."
-      - "Take a few photos of the damage for your insurer if it's safe to."
 
   # ────────────────────────────────────────────────────────────────
   - slug: window-door-installations
@@ -69,7 +64,7 @@ services:
     card: "uPVC windows, composite doors, bi-folds, sliders and French doors — supplied, fitted and guaranteed for 6 years."
     image: /assets/photos/bifold-extension.webp
     kicker: "Assure certified installers"
-    heading: "Windows and doors, fitted properly first time."
+    heading: "Expert window & door installers, every fit guaranteed."
     seoTitle: "Window & Door Installation Manchester | Composite & Bi-fold Doors"
     intro:
       - "New windows and doors do more than smarten up a property — they cut your heating bills, boost your security and add real value. We supply and install high-quality windows and doors across Greater Manchester and Cheshire for domestic, commercial and trade customers."
@@ -88,12 +83,12 @@ services:
     cards:
       - title: "Windows"
         body: "Draughty, dated or past their best? We supply and fit energy-efficient double-glazed windows to suit every property — measured precisely, fitted cleanly, leaving your home warmer and quieter."
-      - title: "Composite & front doors"
-        body: "Your door is your home's handshake and its first line of defence. Composite doors with advanced locking, excellent insulation and a wide range of colours and glass designs."
-      - title: "Bi-folds, sliders & French doors"
-        body: "Bring more natural light in and open your living space up to the garden. Secure, durable and built to last, with better insulation than the doors they replace."
+      - title: "Doors"
+        body: "Your door is your home's handshake and its first line of defence. We install front doors, back doors, patio doors, French doors and composite doors that deliver security, energy efficiency and serious kerb appeal."
+      - title: "Window & door frames"
+        body: "A quality window or door is only as good as the frame around it. We install frames with precision — square, level, sealed and built to last — as part of a full installation or a frame-only replacement where the glass is still sound."
       - title: "Commercial installation"
-        body: "Shops, offices, schools and rental properties — smart, secure, energy-efficient windows and doors, fitted around your schedule and to deadline."
+        body: "Shops, offices, schools or rental properties — smart, secure and energy-efficient windows and doors with minimal disruption. We work around your schedule, keep the site tidy and get the job done to deadline."
     features:
       - { title: "6 year guarantee", body: "Every window and door we install is protected by an insurance-backed guarantee." }
       - { title: "Assure certified", body: "Installations independently certified to rigorous industry standards." }
@@ -107,39 +102,41 @@ services:
     navLabel: "Repairs"
     title: "Window & Door Repairs"
     icon: repair
-    card: "Dropped doors, stiff handles, failed mechanisms, worn hinges and misted units — fixed, not replaced."
+    card: "Dropped doors, stiff handles, broken hinges, failed locks, draughty frames — we fix the fault and extend the life of your windows and doors."
     image: /assets/photos/french-doors-white.webp
     kicker: "Fix it, don't replace it"
-    heading: "Window and door repairs that save you a replacement."
+    heading: "Fast, affordable window & door repairs you can rely on."
     seoTitle: "Window & Door Repairs Manchester | uPVC Hinges, Handles & Mechanisms"
     intro:
       - "Dropped door? Stiff handle? Misted glass, or a window that won't quite close? Before you write it off and pay for a full replacement, talk to us. We fix the fault, extend the life of what you've already got and save you money in the process."
-      - "We'll always give you honest advice: if a repair is the right call, that's what we'll recommend — and if it's not, we'll tell you straight. Repairing is often much cheaper than replacing."
+      - "We'll always give you honest advice: if a repair is the right call, that's what we'll recommend — and if it's not, we'll tell you straight."
     includes:
-      - "Failed mechanisms replaced"
-      - "New hinges fitted"
-      - "Windows that won't open or close"
-      - "Handles and locks repaired"
-      - "Dropped and misaligned doors"
-      - "Misted / failed double-glazed units"
-      - "Cracked and broken glass"
-      - "Draughty windows and doors"
+      - "Misted / failed double-glazed unit repairs"
+      - "Cracked and broken glass replacement"
+      - "Dropped and misaligned door repairs"
+      - "Broken hinge repairs"
+      - "Handle and mechanism repairs"
+      - "Lock repairs and replacements"
+      - "Draughty window and door repairs"
+      - "Window and door frame repairs"
       - "uPVC window and door repairs"
+      - "24/7 emergency repairs"
+      - "Boarding up and make-safe service"
       - "Commercial and shopfront repairs"
     cards:
       - title: "Window repairs"
         body: "From misted units to broken hinges, stiff handles and draughty frames. In most cases there's no need for new windows — we replace the failed part, reseal, realign and have it working like new."
       - title: "Door repairs"
         body: "A door that drops, sticks, rattles or won't lock isn't just annoying — it's a security risk. Hinges, handles, locks, seals and alignment sorted on front, back and patio doors."
-      - title: "Mechanisms & hinges"
-        body: "Stiff or jammed? Worn hinges? Loose or broken locks? We replace the mechanism and the hardware so the window works like new — no need to replace the whole window."
+      - title: "Lock repairs & replacements"
+        body: "Locked out, lock jammed or keys feeling less secure than they should? Commercial and residential lock repairs and replacements, carried out quickly and professionally."
       - title: "Emergency repairs"
         body: "Break-ins, storm damage and accidents don't wait for opening hours. Our 24 hour team can be with you within the hour anywhere in the Manchester area."
     features:
-      - { title: "Fast response", body: "Quick repairs to get your windows and doors working again." }
-      - { title: "Cost effective", body: "Repairing is often much cheaper than replacing." }
-      - { title: "6 year guarantee", body: "Insurance-backed on every window and door we install." }
-      - { title: "Honest advice", body: "If a repair won't last, we'll tell you." }
+      - { title: "6 year guarantee", body: "Every window and door we install is protected by an insurance-backed guarantee." }
+      - { title: "On site within the hour", body: "Our 24 hour emergency repair team reaches Manchester properties within 60 minutes of your call." }
+      - { title: "Fully qualified & insured", body: "Every job carried out by qualified, insured tradesmen." }
+      - { title: "Honest pricing", body: "Free, no-obligation quotes and no nasty surprises." }
     why: "Anyone can quote you for brand new windows — it takes a company that knows its trade to fix what you've already got. Honest advice, tidy workmanship and repairs that last, with fair and upfront pricing."
     photos: [doors, windows]
 
@@ -148,7 +145,7 @@ services:
     navLabel: "Glazing"
     title: "Glazing & Glass Replacement"
     icon: glass
-    card: "Misted double glazing, broken panes, single glazing, shopfronts and office partitions — the frames can stay."
+    card: "Misted, cracked or broken glass? We replace single and double glazed units quickly and cleanly."
     image: /assets/photos/windows-extension-bay.webp
     kicker: "Glazing specialists"
     heading: "Professional glazing, repairs and replacements."
@@ -174,7 +171,7 @@ services:
       - title: "Single glazing"
         body: "For period properties and buildings where single glazing is the right fit, we supply and install replacement panes cut to your exact requirements."
       - title: "Shopfronts & commercial"
-        body: "Shopfront glass, toughened glass doors, glass partitions and planned reglazing — carried out swiftly to keep your business looking sharp and trading."
+        body: "Shopfront glass replacement, toughened and safety glass, and planned reglazing work — carried out swiftly to keep your business looking sharp and trading without interruption."
       - title: "Made-to-measure glass"
         body: "We manufacture glass in-house where the job calls for it: faster turnarounds, units cut precisely to spec and no third-party delays."
     features:
@@ -190,10 +187,10 @@ services:
     navLabel: "Glass Manufacturing"
     title: "Glass Manufacturing"
     icon: factory
-    card: "Single panes, sealed units, toughened and security glass, cut to size in our own works. Supply only for trade."
+    card: "Single panes, double glazed units, toughened, safety and security glass, made to measure in-house. Supply only or supply and fit."
     image: /assets/photos/glass-manufacture.jpg
     kicker: "Made in Denton"
-    heading: "Made-to-measure glass, manufactured in our own works."
+    heading: "Made-to-measure glass, manufactured in Denton."
     seoTitle: "Glass Manufacturer Manchester | Made-to-Measure Glass & Sealed Units"
     intro:
       - "Most glazing companies measure up, then wait on a supplier. We don't. We manufacture glass in-house at our Denton base — made-to-measure units cut precisely to your specification, faster turnarounds and no third-party delays holding up your job."
@@ -259,7 +256,7 @@ services:
       - title: "Replacement panels"
         body: "Cracked or chipped panel? No need to replace the whole run — we cut a new one to the exact size and spec of the original."
     features:
-      - { title: "Made in-house", body: "Every panel made at our Denton works to your project." }
+      - { title: "Made in-house", body: "Every panel is manufactured at our Denton base and cut precisely to your project." }
       - { title: "Toughened safety glass", body: "Strong, secure and built to last." }
       - { title: "Fully qualified & insured", body: "Fitted by tradesmen who take pride in the work." }
       - { title: "Honest pricing", body: "Free, no-obligation quotes." }
@@ -274,7 +271,7 @@ services:
     card: "Lock repairs and replacements, uPVC multi-point mechanisms, security upgrades and 24/7 emergency locksmiths."
     image: /assets/photos/door-black-porch.webp
     kicker: "Safe, secure, sorted"
-    heading: "Locksmiths for homes and businesses — who fix the door too."
+    heading: "Trusted locksmithing for homes and businesses across Manchester."
     seoTitle: "Locksmith Manchester & Denton | uPVC Lock Repairs, 24/7"
     intro:
       - "Jammed lock, a door that won't secure, keys gone walkabout or a break-in that's left your locks compromised? We provide commercial and residential locksmithing across Greater Manchester and Cheshire from our base in Denton."
@@ -294,10 +291,6 @@ services:
         body: "From sticky front-door locks to windows that won't secure — including uPVC multi-point mechanisms — with honest advice on whether to repair or replace."
       - title: "Commercial"
         body: "Shops, offices and business premises: repairing, replacing and upgrading locks with minimal disruption to your working day."
-      - title: "After a break-in"
-        body: "We secure the lock, the door and the glass on one visit — no waiting for three different trades."
-      - title: "Security upgrades"
-        body: "Higher-rated cylinders and locking for doors and windows, fitted properly so your insurance isn't put at risk."
     features:
       - { title: "24/7 response", body: "Locked out or broken into? On site within the hour, day or night." }
       - { title: "Doors, windows & locks", body: "We fix the lock and the frame around it." }

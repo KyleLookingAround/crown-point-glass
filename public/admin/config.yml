@@ -61,32 +61,43 @@ collections:
         file: content/home.yml
         fields:
           - name: hero
-            label: "Top of the page"
+            label: "The two panels at the top"
             widget: object
             fields:
-              - { name: kicker, label: "Small line above the headline", widget: string }
-              - { name: line1, label: "Headline line 1", widget: string }
-              - { name: line2, label: "Headline line 2", widget: string }
-              - { name: line3, label: "Headline line 3 (in the black box)", widget: string }
-              - { name: tagline, label: "Paragraph", widget: text }
-              - { name: image, label: "Photo", widget: image }
-              - { name: imageAlt, label: "Photo description (for screen readers)", widget: string }
+              - name: emergency
+                label: "Emergency panel (gold)"
+                widget: object
+                fields:
+                  - { name: kicker, label: "Small line", widget: string }
+                  - { name: heading, label: Heading, widget: string }
+                  - { name: body, label: Paragraph, widget: text }
+              - name: quote
+                label: "Free quote panel"
+                widget: object
+                fields:
+                  - { name: kicker, label: "Small line", widget: string }
+                  - { name: heading, label: "Heading (the page's main heading)", widget: string }
+                  - { name: body, label: Paragraph, widget: text }
           - name: proof
             label: "Four proof points"
             widget: list
             max: 4
             fields:
-              - { name: big, label: "Big word", widget: string }
+              - { name: big, label: "Bold line", widget: string }
               - { name: label, label: "Line underneath", widget: string }
-          - { name: servicesHeading, label: "Services heading", widget: string }
-          - { name: servicesLede, label: "Services intro", widget: text }
-          - name: emergency
-            label: "Emergency band"
+          - name: intro
+            label: "Who we are"
             widget: object
             fields:
               - { name: kicker, label: "Small line", widget: string }
               - { name: heading, label: Heading, widget: string }
-              - { name: body, label: Paragraph, widget: text }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: image, label: Photo, widget: image }
+              - { name: imageAlt, label: "Photo description (for screen readers)", widget: string }
+              - { name: labelTop, label: "Label above the photo", widget: string, required: false }
+              - { name: labelSide, label: "Label beside the photo", widget: string, required: false }
+          - { name: servicesKicker, label: "Services small line", widget: string }
+          - { name: servicesHeading, label: "Services heading", widget: string }
           - name: works
             label: "Our works section"
             widget: object
@@ -110,7 +121,9 @@ collections:
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - { name: galleryHeading, label: "Recent work heading", widget: string }
           - { name: reviewsHeading, label: "Reviews heading", widget: string }
+          - { name: areasHeading, label: "Areas heading", widget: string }
           - name: cta
             label: "Closing band"
             widget: object
@@ -156,7 +169,6 @@ collections:
                   - { name: body, label: Text, widget: text }
               - { name: why, label: "Why choose us paragraph", widget: text }
               - { name: photos, label: "Gallery tags to show", widget: select, multiple: true, options: [windows, doors, bifolds, balustrades, commercial, works, emergency], required: false }
-              - { name: whileYouWait, label: "While you wait (safety tips)", widget: list, required: false, field: { name: w, label: Tip, widget: string } }
 
       # ── Gallery ──────────────────────────────────────────────────
       - name: gallery

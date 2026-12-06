@@ -6,7 +6,7 @@ heading: "Windows, doors, glass or locks — we're ready to help."
 intro: "Tell us what you need and we'll get straight back to you with clear answers and a free, no-obligation quote. No pushy sales, no jargon — just straightforward help from a local team that knows its trade."
 
 formHeading: "Get a free quote"
-formNote: "The more you can tell us — sizes, what's gone wrong, whether it's open to the weather — the more accurate we can be."
+formNote: "The more you can tell us — sizes, photos, what's gone wrong — the more accurate we can be."
 
 # The choices in the "What do you need?" dropdown
 needs:
@@ -22,8 +22,8 @@ needs:
 
 # What to have ready (shown beside the form)
 checklist:
-  - "Your postcode"
-  - "What's broken, and whether it's open to the weather"
-  - "Sizes if you have them — width × height in mm (measure the glass, not the frame)"
-  - "A photo taken far enough back to see the frame — WhatsApp is easiest"
+  - "Your postcode or town"
+  - "What's gone wrong"
+  - "Sizes, if you have them"
+  - "Photos — WhatsApp is easiest"
 

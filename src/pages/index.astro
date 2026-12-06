@@ -3,16 +3,15 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Gallery from '../components/Gallery.astro';
-import CallButtons from '../components/CallButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getSettings, getServices, getGallery, telHref } from '../lib/site';
+import { getSettings, getServices, getGallery, telHref, waHref } from '../lib/site';
 import { pic } from '../lib/img';
 
 const s = await getSettings();
 const services = await getServices();
 const gallery = await getGallery();
 const h = (await getEntry('home', 'main'))!.data;
-const hero = pic(h.hero.image, '(min-width: 960px) 45vw, 100vw');
+const introImg = pic(h.intro.image, '(min-width: 960px) 45vw, 100vw');
 const sos = services.find((sv) => sv.emergency);
 const regular = services.filter((sv) => !sv.emergency);
 ---
@@ -21,26 +20,29 @@ const regular = services.filter((sv) => !sv.emergency);
   description={s.description}
   path="/"
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="kicker">{h.hero.kicker}</p>
-        <h1 class="display">
-          <span>{h.hero.line1}</span>
-          <span>{h.hero.line2}</span>
-          <span class="display-mark">{h.hero.line3}</span>
-        </h1>
-        <p class="hero-tag">{h.hero.tagline}</p>
-        <CallButtons place="hero" />
+  <section class="doors" aria-label="How to reach us">
+    <div class="door door-sos" data-place="hero">
+      <p class="label">{h.hero.emergency.kicker}</p>
+      <h2 class="door-h">{h.hero.emergency.heading}</h2>
+      <p class="door-p">{h.hero.emergency.body}</p>
+      <a class="door-num" href={telHref(s.emergencyPhone)} data-line="emergency">{s.emergencyPhone}</a>
+      <div class="door-btns">
+        <a class="btn btn-ink btn-lg" href={telHref(s.emergencyPhone)} data-line="emergency"><Icon name="phone" />Call now</a>
+        {s.whatsapp && <a class="btn btn-wa btn-lg" href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp<span class="sr-only"> us (opens WhatsApp)</span></a>}
       </div>
-      <div class="hero-side">
-        <img class="hero-img" {...hero} alt={h.hero.imageAlt} fetchpriority="high">
-        <a class="sos-card" href={telHref(s.emergencyPhone)} data-line="emergency" data-place="hero">
-          <span class="sos-q">Need help right now?</span>
-          <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
-          <span class="sos-meta">24/7 emergency line · {s.response.toLowerCase()}</span>
-        </a>
+    </div>
+    <div class="door door-quote" data-place="hero">
+      <p class="label">{h.hero.quote.kicker}</p>
+      <h1 class="door-h">{h.hero.quote.heading}</h1>
+      <p class="door-p">{h.hero.quote.body}</p>
+      <div class="door-btns">
+        <a class="btn btn-ink btn-lg" href="/contact/"><Icon name="quote" />Get a free quote</a>
       </div>
+      <p class="door-office">
+        <span class="label">Office</span>
+        <a href={telHref(s.phone)} data-line="office">{s.phone}</a>
+        {s.email && <a class="door-mail" href={`mailto:${s.email}`}>{s.email}</a>}
+      </p>
     </div>
   </section>
 
@@ -55,63 +57,64 @@ const regular = services.filter((sv) => !sv.emergency);
     </div>
   </section>
 
-  <section class="section" id="services">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="kicker">What we do</p>
-        <h2 class="h2">{h.servicesHeading}</h2>
-        <p class="lede">{h.servicesLede}</p>
-      </header>
-      <div class="svc-grid">
-        {regular.map((sv) => {
-          const im = pic(sv.image, '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw');
-          return (
-            <a class="svc" href={`/${sv.slug}/`}>
-              <span class="svc-img"><img {...im} alt="" loading="lazy" decoding="async"></span>
-              <span class="svc-body">
-                <span class="svc-ico"><Icon name={sv.icon} /></span>
-                <span class="svc-title">{sv.title}</span>
-                <span class="svc-text">{sv.card}</span>
-                <span class="svc-more">Find out more <Icon name="arrow" /></span>
-              </span>
-            </a>
-          );
-        })}
+  <section class="section section-grid">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="label">{h.intro.kicker}</p>
+        <h2 class="h2">{h.intro.heading}</h2>
+        {h.intro.body.map((p) => <p>{p}</p>)}
+        <a class="link" href="/gallery/">See our recent work <Icon name="arrow" /></a>
       </div>
+      <figure class="spec">
+        {h.intro.labelTop && <figcaption class="dim dim-h"><span class="label">{h.intro.labelTop}</span></figcaption>}
+        {h.intro.labelSide && <div class="dim dim-v" aria-hidden="true"><span class="label">{h.intro.labelSide}</span></div>}
+        <img {...introImg} alt={h.intro.imageAlt} fetchpriority="high">
+      </figure>
     </div>
   </section>
 
-  {sos && (
-    <section class="sos">
-      <div class="wrap sos-inner">
-        <div>
-          <p class="kicker">{h.emergency.kicker}</p>
-          <h2 class="h2">{h.emergency.heading}</h2>
-          <p>{h.emergency.body}</p>
-          <ul class="sos-list">
-            {sos.includes.slice(2, 8).map((i) => <li><Icon name="check" />{i}</li>)}
-          </ul>
-        </div>
-        <div class="sos-panel" data-place="emergency band">
-          <a class="sos-card" href={telHref(s.emergencyPhone)} data-line="emergency">
-            <span class="sos-q">24 hour emergency line</span>
-            <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
-            <span class="sos-meta">{s.response}</span>
-          </a>
-          <a class="link" href={`/${sos.slug}/`}>What happens on a call-out <Icon name="arrow" /></a>
-        </div>
-      </div>
-    </section>
-  )}
+  <section class="section" id="services">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="label">{h.servicesKicker}</p>
+        <h2 class="h2">{h.servicesHeading}</h2>
+      </header>
+      <ul class="rows">
+        {sos && (
+          <li>
+            <a class="row row-sos" href={`/${sos.slug}/`}>
+              <span class="row-n label">24/7</span>
+              <span class="row-t">{sos.title}</span>
+              <span class="row-d">{sos.card}</span>
+              <span class="row-go"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        )}
+        {regular.map((sv, i) => {
+          const im = pic(sv.image, '160px');
+          return (
+            <li>
+              <a class="row" href={`/${sv.slug}/`}>
+                <span class="row-n label">{String(i + 1).padStart(2, '0')}</span>
+                <span class="row-t">{sv.title}</span>
+                <span class="row-d">{sv.card}</span>
+                <span class="row-img"><img {...im} alt="" loading="lazy" decoding="async"></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
 
-  <section class="section works">
+  <section class="section section-tint works">
     <div class="wrap works-grid">
       <div class="works-photos">
         <img class="works-a" {...pic(h.works.image, '(min-width: 900px) 30vw, 60vw')} alt={h.works.imageAlt} loading="lazy">
         <img class="works-b" {...pic(h.works.image2, '(min-width: 900px) 25vw, 50vw')} alt={h.works.image2Alt} loading="lazy">
       </div>
       <div class="works-text">
-        <p class="kicker">{h.works.kicker}</p>
+        <p class="label">{h.works.kicker}</p>
         <h2 class="h2">{h.works.heading}</h2>
         {h.works.body.map((p) => <p>{p}</p>)}
         <a class="link" href="/glass-manufacturing/">Glass manufacturing &amp; supply only <Icon name="arrow" /></a>
@@ -119,12 +122,12 @@ const regular = services.filter((sv) => !sv.emergency);
     </div>
   </section>
 
-  <section class="section section-tint">
+  <section class="section">
     <div class="wrap">
       <header class="sec-head sec-head-row">
         <div>
-          <p class="kicker">Recent work</p>
-          <h2 class="h2">Measured, made and fitted by us.</h2>
+          <p class="label">Recent work</p>
+          <h2 class="h2">{h.galleryHeading}</h2>
         </div>
         <a class="link" href="/gallery/">See all {gallery.photos.length} photos <Icon name="arrow" /></a>
       </header>
@@ -132,10 +135,10 @@ const regular = services.filter((sv) => !sv.emergency);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-tint">
     <div class="wrap why-grid">
       <div>
-        <p class="kicker">Why Crown Point</p>
+        <p class="label">Why Crown Point</p>
         <h2 class="h2">{h.why.heading}</h2>
         {h.why.body.map((p) => <p>{p}</p>)}
       </div>
@@ -148,10 +151,10 @@ const regular = services.filter((sv) => !sv.emergency);
   </section>
 
   {s.starReviewsId && (
-    <section class="section section-tint reviews" hidden>
+    <section class="section reviews" hidden>
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker">Five star service</p>
+          <p class="label">Five star service</p>
           <h2 class="h2">{h.reviewsHeading}</h2>
         </header>
         <div class="reviews-box" data-reviews={s.starReviewsId}></div>
@@ -159,11 +162,11 @@ const regular = services.filter((sv) => !sv.emergency);
     </section>
   )}
 
-  <section class="section areas">
+  <section class="section areas section-grid">
     <div class="wrap areas-inner">
       <div>
-        <p class="kicker">Where we work</p>
-        <h2 class="h2">Denton-based. Greater Manchester &amp; Cheshire covered.</h2>
+        <p class="label">Where we work</p>
+        <h2 class="h2">{h.areasHeading}</h2>
         <p>{s.areasIntro}</p>
       </div>
       <ul class="chips">{s.areas.map((a) => <li>{a}</li>)}</ul>

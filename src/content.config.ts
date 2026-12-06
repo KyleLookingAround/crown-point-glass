@@ -63,20 +63,25 @@ const home = defineCollection({
   loader: single('content/home.yml'),
   schema: z.object({
     hero: z.object({
-      kicker: z.string(), line1: z.string(), line2: z.string(), line3: z.string(),
-      tagline: z.string(), image, imageAlt: z.string(),
+      emergency: z.object({ kicker: z.string(), heading: z.string(), body: z.string() }),
+      quote: z.object({ kicker: z.string(), heading: z.string(), body: z.string() }),
     }),
     proof: z.array(z.object({ big: z.string(), label: z.string() })).min(2).max(4),
+    intro: z.object({
+      kicker: z.string(), heading: z.string(), body: z.array(z.string()).min(1),
+      image, imageAlt: z.string(), labelTop: z.string().default(''), labelSide: z.string().default(''),
+    }),
+    servicesKicker: z.string(),
     servicesHeading: z.string(),
-    servicesLede: z.string(),
-    emergency: z.object({ kicker: z.string(), heading: z.string(), body: z.string() }),
     works: z.object({
       kicker: z.string(), heading: z.string(), body: z.array(z.string()).min(1),
       image, imageAlt: z.string(), image2: image, image2Alt: z.string(),
     }),
     sectors: z.array(z.object({ name: z.string(), body: z.string() })).min(1),
     why: z.object({ heading: z.string(), body: z.array(z.string()).min(1) }),
+    galleryHeading: z.string(),
     reviewsHeading: z.string(),
+    areasHeading: z.string(),
     cta: z.object({ heading: z.string(), body: z.string() }),
   }),
 });
@@ -101,7 +106,6 @@ const services = defineCollection({
       features: z.array(titled).default([]),
       why: z.string(),
       photos: z.array(TAG).default([]),
-      whileYouWait: z.array(z.string()).default([]),
     })).min(1),
   }),
 });

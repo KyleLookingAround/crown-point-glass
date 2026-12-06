@@ -12,33 +12,33 @@
 #  The first six photos also appear on the home page.
 # ════════════════════════════════════════════════════════════════════
 
-intro: "Window and door installations, glazing, balustrades and shopfronts across Greater Manchester and Cheshire — all measured, manufactured and fitted by our own team. Every one started with a phone call and a free quote."
+intro: "A selection of recent projects from across Greater Manchester and Cheshire: window and door installations, glazing replacements, glass balustrades, shopfronts and more, all measured, manufactured and fitted by our own team."
 
 photos:
-  - { src: "/assets/photos/bifold-extension.webp", caption: "Bi-fold doors across a rear extension", tags: [bifolds, windows] }
-  - { src: "/assets/photos/shopfront-install.jpg", caption: "Lifting a new shopfront pane into place", tags: [commercial] }
-  - { src: "/assets/photos/door-green-leaded.webp", caption: "Green composite door with leaded glass", tags: [doors] }
-  - { src: "/assets/photos/balustrade-oak-stair.jpg", caption: "Glass balustrade on an oak staircase", tags: [balustrades] }
-  - { src: "/assets/photos/bifold-black-decking.webp", caption: "Black bi-folds opening onto the decking", tags: [bifolds] }
-  - { src: "/assets/photos/door-black-arch.webp", caption: "Black composite door in an arched entrance", tags: [doors] }
-  - { src: "/assets/photos/windows-extension-bay.webp", caption: "Full-width windows on a new extension", tags: [windows] }
-  - { src: "/assets/photos/glass-manufacture.jpg", caption: "Glass on the cutting table at our Denton works", tags: [works] }
-  - { src: "/assets/photos/door-grey-canopy.webp", caption: "Anthracite composite door under a new canopy", tags: [doors] }
-  - { src: "/assets/photos/french-doors-white.webp", caption: "White French doors with side lights", tags: [doors, windows] }
-  - { src: "/assets/photos/balustrade-stair-run.jpg", caption: "Frameless glass up the full stair run", tags: [balustrades] }
-  - { src: "/assets/photos/window-corner.webp", caption: "Corner windows on a single-storey extension", tags: [windows] }
-  - { src: "/assets/photos/door-black-porch.webp", caption: "Black composite door with stained glass", tags: [doors] }
+  - { src: "/assets/photos/bifold-extension.webp", caption: "Bi-fold doors on a rear extension", tags: [bifolds, windows] }
+  - { src: "/assets/photos/shopfront-install.jpg", caption: "Fitting a shopfront pane", tags: [commercial] }
+  - { src: "/assets/photos/door-green-leaded.webp", caption: "Green front door with leaded glass", tags: [doors] }
+  - { src: "/assets/photos/balustrade-oak-stair.jpg", caption: "Glass balustrade on a staircase", tags: [balustrades] }
+  - { src: "/assets/photos/bifold-black-decking.webp", caption: "Black bi-fold doors and decking", tags: [bifolds] }
+  - { src: "/assets/photos/door-black-arch.webp", caption: "Black front door in an arched entrance", tags: [doors] }
+  - { src: "/assets/photos/windows-extension-bay.webp", caption: "Windows on an extension", tags: [windows] }
+  - { src: "/assets/photos/glass-manufacture.jpg", caption: "Glass manufacturing", tags: [works] }
+  - { src: "/assets/photos/door-grey-canopy.webp", caption: "Grey front door under a canopy", tags: [doors] }
+  - { src: "/assets/photos/french-doors-white.webp", caption: "White French doors", tags: [doors, windows] }
+  - { src: "/assets/photos/balustrade-stair-run.jpg", caption: "Glass balustrade up a staircase", tags: [balustrades] }
+  - { src: "/assets/photos/window-corner.webp", caption: "Windows on a single-storey extension", tags: [windows] }
+  - { src: "/assets/photos/door-black-porch.webp", caption: "Black front door with decorative glass", tags: [doors] }
   - { src: "/assets/photos/sliding-doors-white.webp", caption: "White sliding patio doors", tags: [bifolds] }
-  - { src: "/assets/photos/bifold-extension-grey.webp", caption: "Grey bi-folds on a new-build extension", tags: [bifolds] }
-  - { src: "/assets/photos/window-extension-large.webp", caption: "Large picture window, glazed and sealed", tags: [windows, emergency] }
-  - { src: "/assets/photos/door-cream.webp", caption: "Cream composite back door", tags: [doors] }
-  - { src: "/assets/photos/french-doors-bay.webp", caption: "French doors under a tiled bay", tags: [windows, doors] }
-  - { src: "/assets/photos/door-grey-white-canopy.webp", caption: "Grey door with a white entrance canopy", tags: [doors] }
-  - { src: "/assets/photos/bifold-extension-lawn.webp", caption: "Bi-folds fitted ahead of the landscaping", tags: [bifolds] }
-  - { src: "/assets/photos/window-rear-reglaze.webp", caption: "New rear windows, made safe and reglazed", tags: [windows, emergency] }
-  - { src: "/assets/photos/door-grey-drive.webp", caption: "Grey composite front door", tags: [doors] }
+  - { src: "/assets/photos/bifold-extension-grey.webp", caption: "Grey bi-fold doors on an extension", tags: [bifolds] }
+  - { src: "/assets/photos/window-extension-large.webp", caption: "Large window on an extension", tags: [windows] }
+  - { src: "/assets/photos/door-cream.webp", caption: "Cream back door", tags: [doors] }
+  - { src: "/assets/photos/french-doors-bay.webp", caption: "French doors", tags: [windows, doors] }
+  - { src: "/assets/photos/door-grey-white-canopy.webp", caption: "Grey door with a white canopy", tags: [doors] }
+  - { src: "/assets/photos/bifold-extension-lawn.webp", caption: "Bi-fold doors on a rear extension", tags: [bifolds] }
+  - { src: "/assets/photos/window-rear-reglaze.webp", caption: "Rear windows", tags: [windows] }
+  - { src: "/assets/photos/door-grey-drive.webp", caption: "Grey front door", tags: [doors] }
   - { src: "/assets/photos/french-doors-inside.webp", caption: "French doors from the inside", tags: [doors] }
-  - { src: "/assets/photos/windows-rear.webp", caption: "Replacement windows to the rear", tags: [windows] }
-  - { src: "/assets/photos/door-black-side.webp", caption: "Black composite side door", tags: [doors] }
-  - { src: "/assets/photos/door-grey-cottage.webp", caption: "Grey cottage-style composite door", tags: [doors] }
-  - { src: "/assets/photos/works-denton.jpg", caption: "The team and vans at the works, Unit 6, Denton", tags: [works] }
+  - { src: "/assets/photos/windows-rear.webp", caption: "Windows at the rear of a house", tags: [windows] }
+  - { src: "/assets/photos/door-black-side.webp", caption: "Black side door", tags: [doors] }
+  - { src: "/assets/photos/door-grey-cottage.webp", caption: "Grey front door", tags: [doors] }
+  - { src: "/assets/photos/works-denton.jpg", caption: "The team and vans in Denton", tags: [works] }

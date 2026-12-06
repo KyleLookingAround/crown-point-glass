@@ -1,40 +1,36 @@
 # ════════════════════════════════════════════════════════════════════
 #  CROWN POINT GLASS · FAQ page
 #  Answers also appear in Google results (as FAQ structured data).
+#  Every answer is taken from the business's own website. Only add an
+#  answer the business has confirmed.
 # ════════════════════════════════════════════════════════════════════
 
-intro: "The questions we get asked most. If yours isn't here, ring the office or send us a WhatsApp."
+intro: "Common questions about our glazing, window, door and emergency services. If yours isn't here, ring the office or send us a WhatsApp."
 
 groups:
   - title: "Quotes & guarantees"
     questions:
-      - q: "How much does a survey or quote cost?"
-        a: "Nothing. Site surveys and quotes are free, with no obligation to go ahead."
+      - q: "How much does a quote cost?"
+        a: "Nothing. Quotes are free, with no obligation."
       - q: "Do your windows and doors come with a guarantee?"
-        a: "Yes. We're an Assure certified installer, and every window and door we install comes with a 6 year insurance-backed guarantee."
+        a: "Yes. We're an Assure certified installer, and every window and door we fit comes with a 6 year insurance backed guarantee."
       - q: "Are you insured?"
-        a: "Yes. All our tradesmen are fully qualified and fully insured."
+        a: "Yes. Our tradesmen are fully qualified and fully insured."
       - q: "Which areas do you cover?"
-        a: "We're based in Denton and cover the whole of Greater Manchester and Cheshire. The 24 hour emergency service covers the Manchester area."
+        a: "We're based in Denton and cover the whole of Greater Manchester and Cheshire, for domestic, commercial and trade customers. The 24 hour emergency service covers the Manchester area."
 
   - title: "Windows, doors & glass"
     questions:
       - q: "My double glazing has misted up. Do I need a new window?"
-        a: "Usually not. Misting means the seal on the sealed unit has failed. We can make a new unit to size in our own works and swap just the glass — your frames stay where they are."
+        a: "You rarely need new windows. When the seal on a unit fails, moisture creeps in and leaves you with misted glass. In most cases we can simply replace the glazed unit itself, keeping your existing frames."
       - q: "Can you repair my window or door instead of replacing it?"
-        a: "Very often, yes. Failed mechanisms, worn hinges, stiff handles, dropped doors and broken locks can all be repaired, and it's usually much cheaper than replacing. If a repair won't last, we'll tell you."
+        a: "Before you pay for a full replacement, talk to us. We repair dropped doors, stiff handles, broken hinges, failed locks and draughty frames. If a repair is the right call, that's what we'll recommend — and if it's not, we'll tell you straight."
       - q: "Do you do supply only?"
-        a: "Yes. We make glass to order for trade and for anyone fitting it themselves — single panes, sealed units, toughened and safety glass, one-offs or batch orders."
-      - q: "Do you fit doors and windows supplied by someone else?"
-        a: "We supply and fit, so that the guarantee covers both the product and the installation. Ring us to talk through your job."
+        a: "Yes: supply only, or supply and fit. We manufacture single panes, double glazed units, and toughened, safety and security glass, for one-off jobs or trade and batch orders."
 
-  - title: "Emergencies & locks"
+  - title: "Emergencies"
     questions:
       - q: "How quickly can you get to me in an emergency?"
-        a: "We aim to be on site within an hour, anywhere in the Manchester area, 24 hours a day, 365 days a year. Ring 07726 353 078 — don't send a form for an emergency."
+        a: "We'll be on site within 1 hour of your call, to any commercial or residential emergency in the Manchester area, 24 hours a day, every day of the year. Ring 07726 353 078 — don't fill in a form for an emergency."
       - q: "What happens on an emergency call-out?"
-        a: "We make the property safe: clear the broken glass, board up or reglaze the opening and sort the lock. Because we make glass in-house, we can often replace the pane on the same visit; if not, we measure up and come back to fit it."
-      - q: "Can you get in without replacing the lock?"
-        a: "Usually, yes. Most uPVC and wooden door locks can be opened with non-destructive techniques. Occasionally a lock has to be replaced — it depends on the lock and the circumstances."
-      - q: "How can I pay?"
-        a: "Card and cash are both fine."
+        a: "We secure your property: boarding up broken windows and doors, replacing glass, repairing locks and making everything safe. Because we manufacture glass in-house, we can often replace broken panes and glazed units quickly — sometimes on the same visit."

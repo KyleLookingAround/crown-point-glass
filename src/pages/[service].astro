@@ -57,7 +57,7 @@ const ld = [
     <div class="wrap page-hero-grid">
       <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/#services">Services</a></nav>
-        <p class="kicker"><Icon name={sv.icon} />{sv.kicker}</p>
+        <p class="label"><Icon name={sv.icon} />{sv.kicker}</p>
         <h1 class="h1">{sv.heading}</h1>
         <p class="hero-tag">{sv.intro[0]}</p>
         {sv.emergency ? (
@@ -79,15 +79,9 @@ const ld = [
         {sv.intro.slice(1).map((p) => <p>{p}</p>)}
         <p>{sv.why}</p>
       </div>
-      {sv.whileYouWait.length > 0 && (
-        <aside class="wait">
-          <h2 class="h3">While you wait for us</h2>
-          <ol>{sv.whileYouWait.map((w) => <li>{w}</li>)}</ol>
-        </aside>
-      )}
-      {sv.includes.length > 0 && !sv.whileYouWait.length && (
+      {sv.includes.length > 0 && (
         <aside class="includes">
-          <h2 class="kicker">What we cover</h2>
+          <h2 class="label">What we cover</h2>
           <ul>{sv.includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
         </aside>
       )}
@@ -97,7 +91,7 @@ const ld = [
   {sv.cards.length > 0 && (
     <section class="section section-tint">
       <div class="wrap">
-        <header class="sec-head"><p class="kicker">What we do</p><h2 class="h2">Our {sv.title.toLowerCase()} services</h2></header>
+        <header class="sec-head"><p class="label">What we do</p><h2 class="h2">Our {sv.title.toLowerCase()} services</h2></header>
         <div class="cards">
           {sv.cards.map((c, i) => (
             <article class="card">
@@ -125,7 +119,7 @@ const ld = [
     <section class="section">
       <div class="wrap">
         <header class="sec-head sec-head-row">
-          <div><p class="kicker">Recent jobs</p><h2 class="h2">Our work</h2></div>
+          <div><p class="label">Recent jobs</p><h2 class="h2">Our work</h2></div>
           <a class="link" href="/gallery/">See the full gallery <Icon name="arrow" /></a>
         </header>
         <Gallery photos={photos} layout="strip" />
@@ -135,7 +129,7 @@ const ld = [
 
   <section class="section section-tint">
     <div class="wrap">
-      <header class="sec-head"><p class="kicker">Also from Crown Point</p><h2 class="h2">Everything for windows, doors &amp; glass</h2></header>
+      <header class="sec-head"><p class="label">Services</p><h2 class="h2">Our other services</h2></header>
       <div class="mini-grid">
         {others.map((o) => (
           <a class={`mini${o.emergency ? ' mini-sos' : ''}`} href={`/${o.slug}/`}>

@@ -13,18 +13,27 @@ with black text (≈9:1 contrast), never gold text on white.
 That's what lets a distressed visitor find the number without reading.
 Everything else (free quote, office number, links) is black and white.
 
+## The look
+
+A glazier's drawing board: white paper, near-black ink, a faint blueprint
+grid, square corners, hairlines, and small typewriter labels with measuring
+lines around the lead photo. It nods to the fact that the business makes
+glass to measure.
+
 ## Colour
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0c0c0e` | Headings, buttons, the logo, borders |
-| `--ink-2` | `#2b2c31` | Body text |
-| `--muted` | `#565961` | Secondary text (7:1 on white) |
+| `--ink` | `#101418` | Headings, buttons, the logo, rules |
+| `--ink-2` | `#2b3640` | Body text |
+| `--muted` | `#4a5662` | Secondary text (7:1 on white) |
 | `--paper` | `#ffffff` | Page background |
-| `--tint` | `#f6f4ef` | Warm off-white bands, cards behind lists |
-| `--line` | `#dcdad4` | Hairlines |
+| `--tint` | `#f2f6f9` | Pale bands |
+| `--tint-2` | `#e3edf3` | The grid lines |
+| `--line` | `#cfdbe3` | Hairlines |
+| `--blue` | `#1f5f8b` | Labels and measuring lines (6.6:1 on white) |
 | **`--gold`** | `#e3a92b` | **Emergency only**, with `--ink` text |
-| `--gold-wash` | `#fdf3dc` | Pale surface behind emergency sections |
+| `--gold-wash` | `#fdf3dc` | Pale surface behind the emergency page header |
 | `--wa` | `#1d7a46` | WhatsApp button (darkened to pass with white text) |
 
 The gold is the brand gold from the Instagram posts, nudged a little brighter
@@ -32,10 +41,11 @@ so it reads as a signal.
 
 ## Type
 
-- **Archivo** (variable, self-hosted) for headings: weight 800–900,
-  `font-stretch: 112%`, uppercase. The heavy, wide caps echo the "WINDOW
-  REPAIRS" / "COMPOSITE DOORS" lettering on the Instagram posts.
-- **DM Sans** for body text, 18px, line-height 1.6.
+- **Inter Tight** (variable, self-hosted) for headings and body text.
+  Headings are weight 800 with tight letter-spacing, in sentence case. Body
+  text is 18px, line-height 1.6.
+- **IBM Plex Mono** for the small uppercase labels above headings, the
+  measuring-line captions and the area chips.
 - Phone numbers are always the heaviest, largest thing near them.
 
 ## Logo
@@ -55,6 +65,6 @@ it's on the old site.
 
 ## Voice
 
-Plain trade English. Say what happens and when: "On site within the hour."
-"We fix the lock and the frame around it." Avoid *bespoke solutions* and
-*industry-leading*. Say the specific thing instead.
+Use the business's own words (see "Where the content came from" in the
+README). Don't write new claims, slogans or tips on its behalf. If something
+needs saying that the business hasn't said, ask them first.

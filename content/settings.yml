@@ -43,19 +43,12 @@ companyNumber: '14725550'
 areasIntro: Based in Denton, covering the whole of Greater Manchester and Cheshire. The 24 hour emergency team reaches anywhere in the Manchester area within the hour.
 areas:
   - Denton
-  - Manchester
   - Stockport
-  - Tameside
-  - Ashton-under-Lyne
-  - Hyde
+  - Manchester
   - Cheadle
-  - Salford
-  - Trafford
   - Oldham
-  - Rochdale
-  - Bury
-  - Bolton
-  - Wigan
+  - Tameside
+  - Greater Manchester
   - Cheshire
 
 # ── Social ─────────────────────────────────────────────────────────
