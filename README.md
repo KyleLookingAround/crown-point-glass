@@ -47,7 +47,7 @@ second.** Everything else follows from that.
   already written out. Add a form-service endpoint later if you'd rather
   receive submissions directly (see below).
 - **Search engines:** each service has its own page and title, plus
-  `Glazier`/`Locksmith` business data, `Service` and breadcrumb data, and FAQ
+  local-business (`Locksmith`) data, `Service` and breadcrumb data, and FAQ
   data. Link previews use a real photo cropped to 1200×630.
 - **Fast:** photos are converted to small WebP copies at build time (a phone
   downloads about 30 KB per photo instead of the full-size original). There's

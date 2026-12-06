@@ -67,7 +67,7 @@ export const shareImage = (s: Settings) => abs(s, ogCopy(s.previewImage));
 export function businessLd(s: Settings, services: Service[]) {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Glazier', 'Locksmith'],
+    '@type': ['HomeAndConstructionBusiness', 'Locksmith'],
     '@id': `${s.url}#business`,
     name: s.name,
     legalName: s.legalName,

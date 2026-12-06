@@ -303,10 +303,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { position: relativ
 .dim-v::before, .dim-v::after { content: ''; position: absolute; left: -5px; height: 1px; width: 11px; background: var(--blue); }
 .dim-v::before { top: 0; } .dim-v::after { bottom: 0; }
 @media (max-width: 860px) { .intro-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .spec { padding-right: 0; }
+  .dim-h { right: 0; }
+  .dim-v { display: none; }
+  .door-btns { display: grid; grid-template-columns: 1fr 1fr; }
+  .door-btns .btn { padding: 0 12px; }
+  .door-quote .door-btns { grid-template-columns: 1fr; }
+}
 
 /* proof strip */
 .proof { border-block: 1px solid var(--line); background: var(--paper); }
-.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: start; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: stretch; }
 .proof-cred { align-self: center; }
 .proof-item { padding: 26px 22px; border-right: 1px solid var(--line); }
 .proof-item:first-child { padding-left: 0; }
