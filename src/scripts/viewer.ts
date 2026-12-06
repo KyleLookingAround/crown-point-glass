@@ -71,6 +71,10 @@ export function wireViewer() {
   let tracked = -1;
   let pending: number | null = null;   // where the last arrow tap is heading, so fast taps add up
 
+  // while the viewer is open, the page behind it is out of reach of the
+  // keyboard and screen readers
+  const setInert = (on: boolean) => { for (const el of document.body.children) if (el !== root && el instanceof HTMLElement) el.inert = on; };
+
   const width = () => track.clientWidth || innerWidth;
   const current = () => Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / width())));
   const setHash = (i: number) => history.replaceState(history.state, '', `#shot-${i + 1}`);
@@ -101,6 +105,7 @@ export function wireViewer() {
     lastFocus = document.activeElement as HTMLElement | null;
     root.hidden = false;
     document.body.classList.add('lbx-open');
+    setInert(true);
     tracked = -1;
     // tapping a photo adds a history entry so the phone's Back button closes
     // the viewer; arriving on /gallery/#shot-3 from elsewhere doesn't
@@ -114,13 +119,14 @@ export function wireViewer() {
     if (root.hidden) return;
     root.hidden = true;
     document.body.classList.remove('lbx-open');
-    if (!fromPopstate) {
-      if (pushed) { pushed = false; history.back(); return; }   // popstate finishes up
-      history.replaceState(history.state, '', location.pathname + location.search);
-    }
+    setInert(false);
+    // put keyboard focus back on the photo that was being viewed
     const thumb = document.getElementById(`thumb-${index + 1}`);
     (thumb || lastFocus)?.focus({ preventScroll: true });
     thumb?.scrollIntoView({ block: 'nearest' });
+    if (fromPopstate) return;
+    if (pushed) { pushed = false; history.back(); }
+    else history.replaceState(history.state, '', location.pathname + location.search);
   }
 
   addEventListener('popstate', () => {

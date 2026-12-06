@@ -33,6 +33,7 @@ const used = Object.keys(LABELS).filter((t) => g.photos.some((p) => p.tags.inclu
           <button type="button" data-tag={t} aria-pressed="false">{LABELS[t]} <span>{g.photos.filter((p) => p.tags.includes(t as never)).length}</span></button>
         ))}
       </div>
+      <p class="sr-only" role="status" data-filter-status></p>
       <Gallery photos={g.photos} filter />
     </div>
   </section>

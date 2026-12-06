@@ -56,10 +56,23 @@ it's on the old site.
 
 ## Accessibility baseline
 
-- 18px body text, 48px minimum tap targets (main buttons are 56–60px)
-- Visible blue focus ring on everything focusable
+Checked with axe (zero violations, WCAG 2.2 AA plus best practice) and by
+hand. Keep these true when changing anything:
+
+- 18px body text; sizes in `rem` and breakpoints in `em`, so the layout
+  adapts when someone enlarges their browser's text
+- No sideways scrolling down to a 320px-wide screen
+- Tap targets at least 44px (main buttons are 56–60px)
+- A visible focus outline on everything focusable, which also shows in
+  Windows high-contrast mode
+- Everything reachable by keyboard: skip link, Escape closes the Services
+  dropdown, the menu and the photo viewer; the viewer holds focus while
+  open and returns it to the photo afterwards
 - No information carried by colour alone (emergency items also say
   "Emergency" / "24/7" in words)
+- Links that open a new tab or WhatsApp say so to screen readers
+- Form fields have visible labels, required ones are marked in words, and
+  the sent / failed messages are announced
 - `prefers-reduced-motion`, `prefers-contrast` and `forced-colors` respected
 - Everything works without JavaScript
 

@@ -16,6 +16,9 @@ function wireFilters() {
   const apply = (tag: string) => {
     bar.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
     tiles.forEach((t) => { t.hidden = tag !== 'all' && !(t.dataset.tags || '').split(' ').includes(tag); });
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+    const shown = tiles.filter((t) => !t.hidden).length;
+    if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'photo' : 'photos'}`;
   };
   bar.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button[data-tag]');
@@ -114,6 +117,17 @@ function wireHeader() {
   set();
 }
 
+/* ---------- Services dropdown: Escape closes it (it opens on hover or focus) ---------- */
+function wireDrop() {
+  const drop = document.querySelector<HTMLElement>('.nav-drop');
+  if (!drop) return;
+  const shut = () => drop.classList.add('is-shut');
+  const reset = () => drop.classList.remove('is-shut');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+  drop.addEventListener('mouseleave', reset);
+  drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) reset(); });
+}
+
 /* ---------- menu: close on Escape or when a link is chosen ---------- */
 function wireMenu() {
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
@@ -124,6 +138,7 @@ function wireMenu() {
 
 wireHeader();
 wireMenu();
+wireDrop();
 wireFilters();
 wireViewer();
 wireQuote();

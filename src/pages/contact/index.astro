@@ -36,8 +36,8 @@ const noJsAction = s.formEndpoint || (s.email ? `mailto:${s.email}` : '');
         <p class="quote-note">{c.formNote}</p>
 
         <div class="field-row">
-          <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
-          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="field"><span>Name <em>(required)</em></span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Phone <em>(required)</em></span><input name="phone" type="tel" autocomplete="tel" required></label>
         </div>
         <div class="field-row">
           <label class="field"><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label>
@@ -63,8 +63,8 @@ const noJsAction = s.formEndpoint || (s.email ? `mailto:${s.email}` : '');
           )}
         </div>
         {!s.formEndpoint && <p class="quote-fine" hidden data-needs-js>Opens your email app or WhatsApp with your message written out — just press send.</p>}
-        <p class="quote-done" data-done hidden tabindex="-1"><Icon name="check" />Thanks — we'll get back to you as soon as we can. If it's urgent, ring {s.phone}.</p>
-        <p class="quote-fail" data-fail hidden>Sorry, that didn't send. Please ring {s.phone} or WhatsApp us instead.</p>
+        <p class="quote-done" data-done hidden tabindex="-1" role="status"><Icon name="check" />Thanks — we'll get back to you as soon as we can. If it's urgent, ring {s.phone}.</p>
+        <p class="quote-fail" data-fail hidden role="alert">Sorry, that didn't send. Please ring {s.phone} or WhatsApp us instead.</p>
       </form>
 
       <aside class="contact-side">
@@ -76,7 +76,7 @@ const noJsAction = s.formEndpoint || (s.email ? `mailto:${s.email}` : '');
 
         <ul class="contact-list" data-place="contact page">
           <li><Icon name="phone" /><span>Office</span><a href={telHref(s.phone)} data-line="office">{s.phone}</a></li>
-          {s.whatsapp && <li><Icon name="whatsapp" /><span>WhatsApp — send photos</span><a href={waHref(s.whatsapp)} target="_blank" rel="noopener">{s.whatsapp}</a></li>}
+          {s.whatsapp && <li><Icon name="whatsapp" /><span>WhatsApp — send photos</span><a href={waHref(s.whatsapp)} target="_blank" rel="noopener">{s.whatsapp}<span class="sr-only"> (opens WhatsApp)</span></a></li>}
           {s.email && <li><Icon name="mail" /><span>Email</span><a href={`mailto:${s.email}`}>{s.email}</a></li>}
           <li><Icon name="pin" /><span>Based in</span><strong>{[s.street, s.locality, s.postcode].filter(Boolean).join(', ')}</strong></li>
         </ul>

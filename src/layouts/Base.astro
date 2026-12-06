@@ -108,8 +108,8 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
     </div>
 
     <details class="menu">
-      <summary aria-label="Menu"><Icon name="menu" class="ico ico-open" /><Icon name="close" class="ico ico-close" /><span>Menu</span></summary>
-      <div class="menu-panel">
+      <summary><Icon name="menu" class="ico ico-open" /><Icon name="close" class="ico ico-close" /><span>Menu</span></summary>
+      <nav class="menu-panel" aria-label="Menu">
         <p class="menu-label">Services</p>
         {services.map((sv) => (
           <a href={`/${sv.slug}/`} aria-current={cur(`/${sv.slug}/`)}><Icon name={sv.icon} />{sv.navLabel}</a>
@@ -119,12 +119,12 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
         <a href="/faq/" aria-current={cur('/faq/')}>FAQ</a>
         <a href="/contact/" aria-current={cur('/contact/')}>Contact &amp; free quote</a>
         <a class="menu-call" href={telHref(s.phone)} data-line="office" data-place="menu"><Icon name="phone" />Office {s.phone}</a>
-      </div>
+      </nav>
     </details>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <slot />
 </main>
 
@@ -135,7 +135,7 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
       <p>Glaziers, glass manufacturers and locksmiths in {s.locality}, covering Greater Manchester and Cheshire for domestic, commercial and trade customers.</p>
       {s.credentials.map((c) => (
         <a class="foot-cred" href={c.url} target="_blank" rel="noopener">
-          {c.image ? <img src={c.image} alt={c.name} width="320" height="116" loading="lazy"> : c.name}
+          {c.image ? <img src={c.image} alt={c.name} width="320" height="116" loading="lazy"> : c.name}<span class="sr-only"> (opens in a new tab)</span>
         </a>
       ))}
     </div>
@@ -150,7 +150,7 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
       <ul class="foot-list foot-contact">
         <li><span>24/7 emergency</span><a href={telHref(s.emergencyPhone)} data-line="emergency">{s.emergencyPhone}</a></li>
         <li><span>Office</span><a href={telHref(s.phone)} data-line="office">{s.phone}</a></li>
-        {s.whatsapp && <li><span>WhatsApp</span><a href={waHref(s.whatsapp)} target="_blank" rel="noopener">Message us</a></li>}
+        {s.whatsapp && <li><span>WhatsApp</span><a href={waHref(s.whatsapp)} target="_blank" rel="noopener">Message us<span class="sr-only"> on WhatsApp (opens WhatsApp)</span></a></li>}
         {s.email && <li><span>Email</span><a href={`mailto:${s.email}`}>{s.email}</a></li>}
       </ul>
     </div>
@@ -159,8 +159,8 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
       <p class="foot-area"><Icon name="pin" />{[s.street, s.locality, s.postcode].filter(Boolean).join(', ')}</p>
       <p class="foot-small">{s.areas.join(' · ')}</p>
       <p class="foot-social">
-        {s.instagram && <a href={s.instagram} target="_blank" rel="noopener">Instagram</a>}
-        {s.facebook && <a href={s.facebook} target="_blank" rel="noopener">Facebook</a>}
+        {s.instagram && <a href={s.instagram} target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a>}
+        {s.facebook && <a href={s.facebook} target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a>}
       </p>
     </div>
   </div>
@@ -172,14 +172,14 @@ const inServices = services.some((sv) => path === `/${sv.slug}/`);
 
 <nav class="dock" aria-label="Contact us">
   <a class="dock-sos" href={telHref(s.emergencyPhone)} data-line="emergency"><Icon name="phone" /><span>Call 24/7</span></a>
-  {s.whatsapp && <a class="dock-wa" href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>}
+  {s.whatsapp && <a class="dock-wa" href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp<span class="sr-only"> (opens WhatsApp)</span></span></a>}
   <a class="dock-quote" href="/contact/"><Icon name="quote" /><span>Quote</span></a>
 </nav>
 
 {s.whatsapp && (
   <div role="region" aria-label="WhatsApp">
     <a class="wa-float" href={waHref(s.whatsapp)} target="_blank" rel="noopener" data-place="floating button">
-      <Icon name="whatsapp" /><span>Message us on WhatsApp</span>
+      <Icon name="whatsapp" /><span>Message us on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></span>
     </a>
   </div>
 )}
