@@ -49,10 +49,11 @@ logins matter:
       → `crownpointglass.co.uk`. It gives you a `TXT` record. Add it in DNS
       (Step 3 lists it) and press **Verify**. Adding a `TXT` record doesn't
       affect the current site or email.
-- [ ] Don't set the custom domain on the repo until Step 3. To look at the
-      new site before the switch, run `npm run build && npm run preview`
-      locally. (The temporary `github.io` address won't display properly,
-      because the site expects to sit at the root of its own domain.)
+- [ ] Don't set the custom domain on the repo until Step 3. Until then the
+      new site can be previewed at
+      **https://kylelookingaround.github.io/crown-point-glass/**. That
+      preview copy is hidden from search engines, and its `/admin/` editor
+      only works properly once the real domain is in place.
 
 ## Step 3: Point the domain here
 

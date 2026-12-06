@@ -30,7 +30,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
+      # Until the real domain points here, the site sits in a sub-folder of
+      # the temporary github.io address. This makes its links work there
+      # (it does nothing once the custom domain is set).
+      - run: node scripts/preview-base.mjs "${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
