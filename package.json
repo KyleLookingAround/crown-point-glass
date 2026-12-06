@@ -1,11 +1,14 @@
 {
   "name": "crown-point-glass",
-  "version": "1.0.0",
-  "description": "Crown Point Glass — glazing, glass supply and 24hr emergency board-up. Astro static site built from YAML content.",
+  "version": "2.0.0",
+  "description": "Crown Point Glass — glaziers, glass manufacturers and locksmiths. Astro static site built from YAML content.",
   "private": true,
   "type": "module",
   "scripts": {
+    "images": "node scripts/images.mjs",
+    "predev": "node scripts/images.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/images.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -13,6 +16,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.4.0",
     "astro": "^5.12.0",
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.34.5"
   }
 }

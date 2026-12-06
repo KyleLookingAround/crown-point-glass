@@ -1,20 +1,44 @@
 # ════════════════════════════════════════════════════════════════════
-#  CROWN POINT GLASS · our work page (work.html) + the home-page teaser
+#  CROWN POINT GLASS · our work (gallery page + photo strips)
 #
-#  Drop photos into public/assets/ and point "src" at them, e.g.
-#  src: "/assets/job-shopfront.jpg". The first six also show on the
-#  home page. The placeholders below are line drawings — swap them for
-#  real job photographs as they come in.
+#  Every photo here is a real Crown Point job. To add one:
+#   1. upload the photo to public/assets/photos/ (or via /admin)
+#   2. add a line below. Phone photos straight off the camera are fine —
+#      smaller web copies are made automatically when the site builds.
+#
+#  `tags` decide which filter it sits under on the gallery page and
+#  which service pages show it:
+#   windows · doors · bifolds · balustrades · commercial · works · emergency
+#  The first six photos also appear on the home page.
 # ════════════════════════════════════════════════════════════════════
 
-intro: "A few of the jobs — planned glazing, shopfronts and the odd three-in-the-morning board-up. Replace these with your own photographs as they come in."
+intro: "Window and door installations, glazing, balustrades and shopfronts across Greater Manchester and Cheshire — all measured, manufactured and fitted by our own team. Every one started with a phone call and a free quote."
+
 photos:
-  - { src: "/assets/work-shopfront.svg", caption: "toughened shopfront glass, fitted overnight" }
-  - { src: "/assets/work-sealed-unit.svg", caption: "blown double-glazed unit, replaced same week" }
-  - { src: "/assets/work-boardup.svg", caption: "emergency board-up after a break-in" }
-  - { src: "/assets/work-door.svg", caption: "new composite door and cylinder" }
-  - { src: "/assets/work-cutting.svg", caption: "cut to size in our own works" }
-  - { src: "/assets/work-mirror.svg", caption: "made-to-measure mirror, polished edges" }
-  - { src: "/assets/work-window.svg", caption: "casement windows, uPVC replacement" }
-  - { src: "/assets/work-splashback.svg", caption: "toughened splashback, drilled to order" }
-  - { src: "/assets/work-partition.svg", caption: "office partition glazing" }
+  - { src: "/assets/photos/bifold-extension.webp", caption: "Bi-fold doors across a rear extension", tags: [bifolds, windows] }
+  - { src: "/assets/photos/shopfront-install.jpg", caption: "Lifting a new shopfront pane into place", tags: [commercial] }
+  - { src: "/assets/photos/door-green-leaded.webp", caption: "Green composite door with leaded glass", tags: [doors] }
+  - { src: "/assets/photos/balustrade-oak-stair.jpg", caption: "Glass balustrade on an oak staircase", tags: [balustrades] }
+  - { src: "/assets/photos/bifold-black-decking.webp", caption: "Black bi-folds opening onto the decking", tags: [bifolds] }
+  - { src: "/assets/photos/door-black-arch.webp", caption: "Black composite door in an arched entrance", tags: [doors] }
+  - { src: "/assets/photos/windows-extension-bay.webp", caption: "Full-width windows on a new extension", tags: [windows] }
+  - { src: "/assets/photos/glass-manufacture.jpg", caption: "Glass on the cutting table at our Denton works", tags: [works] }
+  - { src: "/assets/photos/door-grey-canopy.webp", caption: "Anthracite composite door under a new canopy", tags: [doors] }
+  - { src: "/assets/photos/french-doors-white.webp", caption: "White French doors with side lights", tags: [doors, windows] }
+  - { src: "/assets/photos/balustrade-stair-run.jpg", caption: "Frameless glass up the full stair run", tags: [balustrades] }
+  - { src: "/assets/photos/window-corner.webp", caption: "Corner windows on a single-storey extension", tags: [windows] }
+  - { src: "/assets/photos/door-black-porch.webp", caption: "Black composite door with stained glass", tags: [doors] }
+  - { src: "/assets/photos/sliding-doors-white.webp", caption: "White sliding patio doors", tags: [bifolds] }
+  - { src: "/assets/photos/bifold-extension-grey.webp", caption: "Grey bi-folds on a new-build extension", tags: [bifolds] }
+  - { src: "/assets/photos/window-extension-large.webp", caption: "Large picture window, glazed and sealed", tags: [windows, emergency] }
+  - { src: "/assets/photos/door-cream.webp", caption: "Cream composite back door", tags: [doors] }
+  - { src: "/assets/photos/french-doors-bay.webp", caption: "French doors under a tiled bay", tags: [windows, doors] }
+  - { src: "/assets/photos/door-grey-white-canopy.webp", caption: "Grey door with a white entrance canopy", tags: [doors] }
+  - { src: "/assets/photos/bifold-extension-lawn.webp", caption: "Bi-folds fitted ahead of the landscaping", tags: [bifolds] }
+  - { src: "/assets/photos/window-rear-reglaze.webp", caption: "New rear windows, made safe and reglazed", tags: [windows, emergency] }
+  - { src: "/assets/photos/door-grey-drive.webp", caption: "Grey composite front door", tags: [doors] }
+  - { src: "/assets/photos/french-doors-inside.webp", caption: "French doors from the inside", tags: [doors] }
+  - { src: "/assets/photos/windows-rear.webp", caption: "Replacement windows to the rear", tags: [windows] }
+  - { src: "/assets/photos/door-black-side.webp", caption: "Black composite side door", tags: [doors] }
+  - { src: "/assets/photos/door-grey-cottage.webp", caption: "Grey cottage-style composite door", tags: [doors] }
+  - { src: "/assets/photos/works-denton.jpg", caption: "The team and vans at the works, Unit 6, Denton", tags: [works] }

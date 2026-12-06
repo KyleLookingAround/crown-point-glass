@@ -6,3 +6,6 @@ npm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+# made by scripts/images.mjs on every build
+public/assets/_w/
+src/generated/

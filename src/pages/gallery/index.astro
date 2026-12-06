@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getSettings, getGallery } from '../../lib/site';
+
+const s = await getSettings();
+const g = await getGallery();
+const LABELS: Record<string, string> = {
+  windows: 'Windows', doors: 'Doors', bifolds: 'Bi-folds & sliders', balustrades: 'Balustrades',
+  commercial: 'Commercial', works: 'Our works',
+};
+const used = Object.keys(LABELS).filter((t) => g.photos.some((p) => p.tags.includes(t as never)));
+---
+<Base
+  title={`Our Work — Windows, Doors & Glazing Gallery | ${s.name}`}
+  description={`Recent window, door, glazing and balustrade jobs by ${s.name} across Greater Manchester and Cheshire.`}
+  path="/gallery/"
+>
+  <section class="page-hero page-hero-plain">
+    <div class="wrap">
+      <p class="kicker">See for yourself</p>
+      <h1 class="h1">Our work</h1>
+      <p class="hero-tag">{g.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="filters" data-filters hidden role="group" aria-label="Show photos of">
+        <button type="button" data-tag="all" aria-pressed="true">All <span>{g.photos.length}</span></button>
+        {used.map((t) => (
+          <button type="button" data-tag={t} aria-pressed="false">{LABELS[t]} <span>{g.photos.filter((p) => p.tags.includes(t as never)).length}</span></button>
+        ))}
+      </div>
+      <Gallery photos={g.photos} filter />
+    </div>
+  </section>
+
+  <CtaBand heading="Like what you see?" body="Every job here started with a phone call and a free quote. We'd love to do the same for your property." />
+</Base>

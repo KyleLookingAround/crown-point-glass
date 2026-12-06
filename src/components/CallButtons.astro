@@ -1,0 +1,13 @@
+---
+/** The three ways to get hold of us, as buttons. */
+import Icon from './Icon.astro';
+import { getSettings, telHref, waHref } from '../lib/site';
+interface Props { place: string; quote?: boolean; tone?: 'dark' | 'light' }
+const { place, quote = true, tone = 'dark' } = Astro.props;
+const s = await getSettings();
+---
+<div class={`btns btns-${tone}`} data-place={place}>
+  {quote && <a class="btn btn-ink" href="/contact/"><Icon name="quote" />Get a free quote</a>}
+  <a class="btn btn-line" href={telHref(s.phone)} data-line="office"><Icon name="phone" />Office {s.phone}</a>
+  {s.whatsapp && <a class="btn btn-line" href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>}
+</div>

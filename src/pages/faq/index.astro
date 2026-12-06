@@ -1,0 +1,48 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getSettings } from '../../lib/site';
+
+const s = await getSettings();
+const f = (await getEntry('faq', 'main'))!.data;
+const ld = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: f.groups.flatMap((g) => g.questions.map((q) => ({
+    '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a },
+  }))),
+}];
+---
+<Base
+  title={`FAQ — Glazing, Windows, Doors & Locks | ${s.name}`}
+  description={`Answers to common questions about quotes, guarantees, misted glass, repairs and emergency call-outs from ${s.name}.`}
+  path="/faq/"
+  ld={ld}
+>
+  <section class="page-hero page-hero-plain">
+    <div class="wrap">
+      <p class="kicker">Questions &amp; answers</p>
+      <h1 class="h1">Frequently asked questions</h1>
+      <p class="hero-tag">{f.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      {f.groups.map((g) => (
+        <div class="faq-group">
+          <h2 class="h3">{g.title}</h2>
+          {g.questions.map((q) => (
+            <details class="qa">
+              <summary>{q.q}</summary>
+              <p>{q.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

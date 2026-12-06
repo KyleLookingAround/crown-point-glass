@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CallButtons from '../components/CallButtons.astro';
+import { getServices } from '../lib/site';
+const services = await getServices();
+---
+<Base title="Page not found | Crown Point Glass" description="That page has moved or no longer exists." path="/404.html">
+  <section class="page-hero page-hero-plain">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1 class="h1">That pane's gone missing.</h1>
+      <p class="hero-tag">The page you were after has moved or no longer exists. Try one of these, or just give us a ring.</p>
+      <CallButtons place="404" />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap mini-grid">
+      {services.map((o) => <a class="mini" href={`/${o.slug}/`}><span><strong>{o.title}</strong>{o.card}</span></a>)}
+    </div>
+  </section>
+</Base>

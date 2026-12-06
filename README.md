@@ -1,124 +1,137 @@
 # Crown Point Glass — website
 
-Static site for **Crown Point Glass Limited** — glaziers, glass manufacturers
-and locksmiths covering Greater Manchester and Cheshire, with 24-hour emergency
-boarding and repairs.
+The site for **Crown Point Glass Limited**: glaziers, glass manufacturers and
+locksmiths in Denton, covering Greater Manchester and Cheshire, with a 24/7
+emergency call-out.
 
-Built with [Astro](https://astro.build). Every word and number on the site comes
-from the YAML files in [`content/`](content/), validated at build time — so a
-typo fails the build instead of breaking the live site.
+It's a fast static site built with [Astro](https://astro.build). Every word,
+number and photo comes from the plain-text files in [`content/`](content/),
+checked when the site builds, so a typo fails the build instead of breaking
+the live site. It follows the same setup as the
+[`rannys`](https://github.com/KyleLookingAround/rannys) site, including its
+photo pipeline, visitor stats, swipe photo viewer and editor publish status.
 
-This project was ported from the [`rannys`](https://github.com/KyleLookingAround/rannys)
-template: same architecture (YAML content → schema → Astro pages → GitHub Pages),
-rebuilt around a glazing business.
+---
+
+## What makes it work for this kind of business
+
+**Someone with a smashed window at 2am should find the number in under a
+second.** Everything else follows from that.
+
+- **The 24/7 number is impossible to miss.** It's in a full-width gold bar at
+  the top of every page (the whole bar is one big tap target), in a gold card
+  in the hero, in the emergency band and closing band, and on phones in a bar
+  fixed to the bottom of the screen with **Call 24/7** as its biggest button.
+  Gold is used for the emergency line **and nothing else**, so it's always the
+  brightest thing on screen.
+- **Light, calm and readable:** white backgrounds, near-black text, 18px body
+  copy, 48–60px tap targets, strong focus outlines and support for
+  reduced motion, high contrast and forced colours. Automated
+  [axe](https://github.com/dequelabs/axe-core) checks report **zero
+  violations** (WCAG 2.2 AA plus best practice) on every page, on desktop and
+  phone.
+- **The emergency page** says what to do while you wait, in plain steps.
+- **Real photos.** Every photo is a genuine Crown Point job, taken from the
+  current website: installs, balustrades, the shopfront fit and the Denton
+  works. The gallery has filters and a swipeable full-screen viewer.
+- **The same web addresses as the old site.** `/glazing/`, `/repairs/`,
+  `/window-door-installations/`, `/24-7-emergency-callout/`,
+  `/glass-manufacturing/`, `/balustrades/`, `/locksmithing/`, `/gallery/` and
+  `/contact/` all match the current WordPress site exactly, so Google
+  rankings and existing links carry over when the domain is switched.
+- **A quote form that works with no backend.** Customers fill it in, then tap
+  **Send by email** or **Send on WhatsApp**. Their app opens with the message
+  already written out. Add a form-service endpoint later if you'd rather
+  receive submissions directly (see below).
+- **Search engines:** each service has its own page and title, plus
+  `Glazier`/`Locksmith` business data, `Service` and breadcrumb data, and FAQ
+  data. Link previews use a real photo cropped to 1200×630.
+- **Fast:** photos are converted to small WebP copies at build time (a phone
+  downloads about 30 KB per photo instead of the full-size original). There's one small script, and every page works
+  with JavaScript switched off.
 
 ---
 
 ## Where the content came from
 
-Most of the site is built from the previous `crownpointglass.co.uk` site: the
-six services, both phone numbers, the social accounts, the crown logo, the
-Assure certification, and the whole FAQ page including its prices, guarantees
-and turnaround times.
+From the business's current website (crownpointglass.co.uk, September 2026
+rebuild) and its Instagram, checked December 2026:
 
-**Those figures are quoted from the old site and should be checked before this
-goes live** — a price or guarantee that has moved on since is worse than none.
-In particular: the £160 + VAT emergency call-out (5pm–8am), the 5 year glazing
-guarantee, the 1 year locksmith guarantee, the 30–60 minute response and the
-three week installation turnaround.
+- the phone numbers, the email address, WhatsApp, and the Denton base
+- the seven services and their wording
+- the **6 year insurance-backed guarantee** and the **on site within 1 hour**
+  emergency promise
+- the Assure Certified Installer accreditation
+- the black-and-gold brand (from the logo and Instagram posts)
 
-## ⚠️ One thing to do before launch: connect the form
+### Things to confirm before launch
 
-**The enquiry form doesn't send anywhere yet.** A static site can't process a
-form on its own, so it needs an endpoint from a form service — Formspree,
-Web3Forms, Basin and Getform all have free tiers. Sign up, paste the endpoint
-into `formEndpoint` in `content/settings.yml`, and the form starts working.
-
-Until then the contact page deliberately shows the phone numbers and says the
-form isn't connected, rather than presenting a form that silently swallows
-enquiries. That fallback is the safe state, not a bug — but it does mean every
-web enquiry currently has to come by phone.
-
-## No address, no email — on purpose
-
-The old site published neither: just the two numbers, an enquiry form and a map
-of Manchester. This site does the same, which is normal and sensible for a
-mobile trade.
-
-Practically, that means `street`, `postcode` and `email` in
-`content/settings.yml` are **deliberately blank**, and the site adapts:
-
-- the footer says "Covering Greater Manchester & Cheshire" instead of an address
-- the map centres on `mapArea` (Manchester) rather than pinning a building
-- the Google structured data describes a *service-area business* — town and
-  region only, with `areaServed` carrying the coverage
-- "email us" links become links to the enquiry form
-
-Fill any of them in and the site switches back automatically — a real address
-returns to the footer, map and structured data; an email restores the mailto
-links. Nothing else needs touching.
-
-The one value still inferred rather than confirmed is `hours` (Mon–Fri 8–5,
-Sat 9–1, Sun closed), set to line up with the 8am–5pm emergency pricing split.
-The 24hr line is separate and unaffected by it.
-
-## Photographs
-
-**There are no real job photographs yet.** `public/assets/work-*.svg` are line
-drawings standing in for them, and `installation.jpg` (carried over from the old
-site) is stock imagery, not a Crown Point job.
-
-This is the single biggest thing that would lift the site. Ask the fitters to
-take a phone snap *before* they board up and *after* they glaze — a set of real
-before/afters would be worth more than any amount of design work. See
-*Adding a photo* below.
+- **Street address.** The works (Unit 6, Denton, as on the sign in the team
+  photo) is shown as "Denton" only. To publish the full address, fill in
+  `street` and `postcode` in `content/settings.yml`. The footer and Google
+  data update automatically.
+- **Older claims taken out.** The previous version of this repo quoted figures
+  from an older site that the current site no longer mentions: a £160 + VAT
+  out-of-hours call-out charge, "no call-out charge on locksmith work",
+  "Heritage composite doors only" and a three-week installation turnaround.
+  They've been left out so nothing out of date gets published. Add any that
+  are still true to `content/faq.yml`.
+- **Reviews.** The old site's Star Reviews widget id is set
+  (`starReviewsId`). The reviews section only appears once the widget has
+  actually loaded, so it never shows an empty heading. Clear the id to remove
+  it.
+- **Facebook.** The Facebook page still trades as "secure24glazing". Worth
+  deciding which name leads.
 
 ---
 
 ## Editing the site
 
-### The easy way — the `/admin` editor
+### The easy way: `/admin/`
 
-Once deployed, go to **`/admin/`** and sign in with GitHub. You get a form for
-every page; saving commits to the repo, which rebuilds and republishes
-automatically (about a minute).
+Go to **crownpointglass.co.uk/admin/** and sign in with GitHub. Every page is
+a simple form. Saving commits to the repo, and the site rebuilds itself about
+a minute later. A banner in the editor says whether the last save actually
+went live, or whether the build failed (the old site then stays up).
 
-The editor is already pointed at this repository — see `backend.repo` in
-[`public/admin/config.yml`](public/admin/config.yml).
-
-### The direct way — edit the YAML
+### The direct way: edit the YAML
 
 | File | Controls |
 |---|---|
-| `content/settings.yml` | Phone numbers, form endpoint, opening hours, areas covered, footer details |
-| `content/home.yml` | The home page top to bottom |
-| `content/services.yml` | The six services |
-| `content/emergency.yml` | The 24hr emergency page |
-| `content/gallery.yml` | Job photos (first six also appear on the home page) |
+| `content/settings.yml` | Phone numbers, WhatsApp, email, address, areas, socials, stats, reviews |
+| `content/home.yml` | The home page, top to bottom |
+| `content/services.yml` | The seven service pages (one entry each) |
+| `content/gallery.yml` | Photos, captions and filter tags |
 | `content/faq.yml` | The FAQ page |
-| `content/quote.yml` | The quote-request page |
-| `content/contact.yml` | The contact page wording |
-
-Every field is commented in the file itself.
-
-### Opening hours are defined once
-
-`settings.yml` → `hours` is the single source of truth. The hours table, the
-hero summary line, the live "open now / closed" pill and the Google structured
-data are all derived from it in `src/lib/site.ts`. Nothing to keep in sync.
-
-The emergency line is deliberately **not** governed by that table — it's
-advertised as 24/7 everywhere, including when the office shows as closed.
+| `content/contact.yml` | The contact / free quote page |
 
 ### Adding a photo
 
-1. Drop the file in `public/assets/` (e.g. `job-shopfront.jpg`).
+1. Put the photo in `public/assets/photos/` (or upload it in `/admin`). A
+   phone photo straight off the camera is fine.
 2. Add a line to `content/gallery.yml`:
    ```yaml
-   - { src: "/assets/job-shopfront.jpg", caption: "toughened shopfront, fitted overnight" }
+   - { src: "/assets/photos/new-door.jpg", caption: "Grey composite door, Hyde", tags: [doors] }
    ```
+   Tags: `windows · doors · bifolds · balustrades · commercial · works · emergency`.
+   They decide the gallery filter and which service pages show the photo.
 
-Paths always start `/assets/` — the schema rejects anything else.
+Web-sized copies are made automatically on every build (`scripts/images.mjs`,
+written to `public/assets/_w/`, not committed).
+
+### Visitor stats (optional)
+
+Set `goatcounter` in `content/settings.yml` to a GoatCounter site code. You
+then see page views **plus the actions that bring in work**: calls (24/7 line
+vs office, and where on the page they tapped), WhatsApps, emails, quote-form
+sends by job type, and photos viewed. No cookies, so no cookie banner.
+
+### Receiving the form directly (optional)
+
+Paste an endpoint from Formspree, Web3Forms, Basin or similar into
+`formEndpoint` in `content/settings.yml`. The form then posts in the
+background and shows a thank-you message. If sending fails, it tells the
+customer to ring instead.
 
 ---
 
@@ -133,57 +146,35 @@ npm run preview  # serve the built site
 
 Node 20+.
 
----
-
 ## How it's put together
 
 ```
-content/            the site's words and numbers (YAML)
+content/              the site's words, numbers and photo list (YAML)
 src/
-  content.config.ts schemas — what each YAML file is allowed to contain
-  lib/site.ts       hours parsing, tel: links, map URLs, JSON-LD
-  layouts/Base.astro  shared shell: emergency bar, nav, footer, <head>
-  components/       Gallery (grid + lightbox), ServiceIcon (line drawings)
-  pages/            index · services · emergency · work · faq · quote · contact
-  scripts/app.ts    live open/closed pill, keyboard nav, scroll indicator
+  content.config.ts   schemas: what each content file may contain
+  lib/site.ts         phone/WhatsApp links, structured data
+  lib/img.ts          responsive <img> attributes from the photo manifest
+  layouts/Base.astro  shell: emergency bar, header, footer, phone action bar
+  components/         Gallery, CallButtons, CtaBand, Icon
+  pages/              index · [service] (one page per service) · gallery ·
+                      faq · contact · 404
+  scripts/            app.ts (filters, quote form, reviews), viewer.ts (photo
+                      viewer), analytics.ts (GoatCounter events)
+scripts/images.mjs    makes web-sized photo copies before each build
 public/
-  styles.css        the whole stylesheet
-  admin/            the /admin editor
-  assets/           images, the share card, the self-hosted typeface
+  styles.css          the whole stylesheet (system described at the top)
+  admin/              the /admin editor + publish status
+  assets/             photos, logos, icons, fonts
 ```
-
-Seven pages, built to flat URLs: `/`, `/services.html`, `/emergency.html`,
-`/work.html`, `/faq.html`, `/quote.html`, `/contact.html`.
-
-**The site works with JavaScript off.** `app.ts` only adds the live status pill,
-keyboard support for the lightbox and the scroll indicator — the phone numbers,
-navigation and photo lightbox are all plain HTML and CSS.
-
----
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and publishes to **GitHub Pages** on every
-push to `main`. To turn it on:
+`.github/workflows/deploy.yml` builds and publishes to **GitHub Pages** on
+every push to `main`. `ci.yml` runs the build on pull requests.
 
 1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. Point `crownpointglass.co.uk` at GitHub Pages in your DNS
-   (`A` records to GitHub's IPs, or a `CNAME` to `<user>.github.io`).
-   `public/CNAME` already claims the domain.
+2. Point `crownpointglass.co.uk` at GitHub Pages in DNS. `public/CNAME`
+   already claims the domain.
 
-`.github/workflows/ci.yml` runs the same build on every pull request, so a
-content error is caught before it merges.
-
-**Nothing is deployed until DNS is changed** — the existing site at
-crownpointglass.co.uk keeps serving until you point the domain here.
-
----
-
-## SEO & structured data
-
-Each page carries its own title, description, Open Graph and Twitter card
-metadata. `src/lib/site.ts` emits `Glazier` schema.org JSON-LD with the address,
-opening hours, service area and a 24/7 emergency `contactPoint` — which is what
-Google Search and Maps read.
-
-`public/assets/share-card.png` (1200×630) is the link preview image.
+Nothing changes for visitors until DNS is switched. The current site keeps
+serving until then.

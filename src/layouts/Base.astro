@@ -1,107 +1,127 @@
 ---
 /**
- * The shared shell: head (meta/OG/JSON-LD), top bar with the emergency
- * number, credentials strip and footer. Every page renders inside this.
+ * The shared shell for every page: <head> (meta, link previews, search data),
+ * the 24/7 bar and header, a call/WhatsApp/quote bar fixed to the bottom of
+ * phone screens, and the footer.
  */
-import { getSettings, ogImage, hoursData, jsonLd, statusShort, telHref } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import { getSettings, getServices, telHref, waHref, abs, shareImage, businessLd, ldJson } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 interface Props {
   title: string;
   description: string;
-  /** which top-nav item is highlighted */
-  nav?: 'home' | 'services' | 'emergency' | 'work' | 'faq' | 'quote' | 'contact';
-  /** the page's file name, e.g. "services.html" — "index.html" for home */
-  page?: string;
+  /** this page's path, e.g. "/glazing/" */
+  path: string;
+  /** extra structured data for this page */
+  ld?: unknown[];
+  /** a page-specific link-preview image (absolute URL) */
+  image?: string;
 }
 
-const { title, description, nav, page = '' } = Astro.props;
+const { title, description, path, ld = [], image } = Astro.props;
 const s = await getSettings();
-const pageUrl = s.url + (page === 'index.html' ? '' : page);
+const services = await getServices();
 const year = new Date().getFullYear();
-const active = (n: string) => (nav === n ? 'active' : undefined);
+const pageUrl = abs(s, path);
+const ogImage = image ?? shareImage(s);
+// stylesheet fingerprint, so phones fetch the new file when the styles change
+const cssVersion = createHash('sha1').update(readFileSync('public/styles.css')).digest('hex').slice(0, 10);
+const cur = (p: string) => (path === p ? 'page' : undefined);
+const inServices = services.some((sv) => path === `/${sv.slug}/`);
 ---
 
 <!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href={pageUrl}>
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href={`/styles.css?v=${cssVersion}`}>
+<script is:inline>document.documentElement.classList.add('js')</script>
 
-<!-- Favicon — the crown mark, carried over from the previous site -->
-<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="196x196" href="./assets/favicon-196x196.png">
-
-<!-- Open Graph / Social sharing -->
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={pageUrl}>
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content={s.name}>
-<meta property="og:image" content={ogImage(s)}>
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content={ogImage}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content={`${s.name} — ${s.strapline} ${s.region}.`}>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={title}>
-<meta name="twitter:description" content={description}>
-<meta name="twitter:image" content={ogImage(s)}>
-
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon-152x152.png">
-<link rel="manifest" href="./site.webmanifest">
-<link rel="sitemap" href="./sitemap-index.xml">
-
-<link rel="preload" href="./assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-
-<link rel="stylesheet" href="./styles.css">
-
-<!-- LocalBusiness structured data (helps Google Search & Maps). -->
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd(s)).replace(/</g, '\\u003c')} />
-
-<!-- per-page additions (e.g. the FAQ page's FAQPage structured data) -->
-<slot name="head" />
+<meta name="twitter:image" content={ogImage}>
+<script type="application/ld+json" set:html={ldJson(businessLd(s, services))} />
+{ld.map((o) => <script type="application/ld+json" set:html={ldJson(o)} />)}
+{s.goatcounter && (
+  /* GoatCounter: privacy-friendly visitor counts, no cookies (so no banner) */
+  <script is:inline async data-goatcounter={`https://${s.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+)}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- EMERGENCY BAR — always the first thing on the page -->
-<div class="alertbar">
-  <span class="alertbar-dot" aria-hidden="true"></span>
-  <span class="alertbar-text">Broken glass? 24hr emergency boarding &amp; repairs</span>
-  <a class="alertbar-call" href={telHref(s.emergencyPhone)}>{s.emergencyPhone}</a>
+<div role="region" aria-label="24 hour emergency line">
+<a class="topbar" href={telHref(s.emergencyPhone)} data-line="emergency">
+  <span class="wrap topbar-inner">
+    <span class="topbar-label"><Icon name="phone" />Emergency?<span class="topbar-more"> Glass broken, break-in, locked out?</span></span>
+    <span class="topbar-call">Call <strong>{s.emergencyPhone}</strong></span>
+    <span class="topbar-sub">24 hours · on site within the hour</span>
+  </span>
+</a>
 </div>
 
-<!-- TOP BAR -->
-<header class="topbar">
-  <a class="logo" href="./">
-    <img src="./assets/logo.png" alt={s.name} width="551" height="248" />
-  </a>
-  <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
-  <label for="nav-toggle" class="burger" aria-label="Open menu" title="Menu" tabindex="0" role="button" aria-expanded="false" aria-controls="nav-toggle">
-    <span></span><span></span><span></span>
-  </label>
-  <nav>
-    <a href="./" class={active('home')}>Home</a>
-    <a href="./services.html" class={active('services')}>Services</a>
-    <a href="./emergency.html" class={active('emergency')}>Emergency</a>
-    <a href="./work.html" class={active('work')}>Our work</a>
-    <a href="./faq.html" class={active('faq')}>FAQs</a>
-    <a href="./quote.html" class={active('quote')}>Get a quote</a>
-    <a href="./contact.html" class={active('contact')}>Contact</a>
-  </nav>
-  <div class="topbar-right">
-    <div class="status" data-open-status title="Opening hours">
-      <span class="pulse"></span><span class="status-text">{statusShort(s)}</span>
-    </div>
-    <a class="topbar-call" href={telHref(s.phone)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/>
-      </svg>
-      <span>{s.phone}</span>
+<header class="head">
+  <div class="wrap head-inner">
+    <a class="logo" href="/" aria-label={`${s.name} — home`}>
+      <img src="/assets/logo-dark.png" alt={s.name} width="890" height="370">
     </a>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav-drop">
+        <a href="/#services" aria-current={inServices ? 'true' : undefined}>Services</a>
+        <div class="drop">
+          {services.map((sv) => (
+            <a href={`/${sv.slug}/`} aria-current={cur(`/${sv.slug}/`)} class={sv.emergency ? 'is-sos' : undefined}>
+              <Icon name={sv.icon} />{sv.navLabel}
+            </a>
+          ))}
+        </div>
+      </div>
+      <a href="/gallery/" aria-current={cur('/gallery/')}>Our work</a>
+      <a href="/faq/" aria-current={cur('/faq/')}>FAQ</a>
+      <a href="/contact/" aria-current={cur('/contact/')}>Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="head-phone" href={telHref(s.phone)} data-line="office"><small>Office</small>{s.phone}</a>
+      <a class="btn btn-ink btn-sm" href="/contact/">Free quote</a>
+    </div>
+
+    <details class="menu">
+      <summary aria-label="Menu"><Icon name="menu" class="ico ico-open" /><Icon name="close" class="ico ico-close" /><span>Menu</span></summary>
+      <div class="menu-panel">
+        <p class="menu-label">Services</p>
+        {services.map((sv) => (
+          <a href={`/${sv.slug}/`} aria-current={cur(`/${sv.slug}/`)}><Icon name={sv.icon} />{sv.navLabel}</a>
+        ))}
+        <hr>
+        <a href="/gallery/" aria-current={cur('/gallery/')}>Our work</a>
+        <a href="/faq/" aria-current={cur('/faq/')}>FAQ</a>
+        <a href="/contact/" aria-current={cur('/contact/')}>Contact &amp; free quote</a>
+        <a class="menu-call" href={telHref(s.phone)} data-line="office" data-place="menu"><Icon name="phone" />Office {s.phone}</a>
+      </div>
+    </details>
   </div>
 </header>
 
@@ -109,66 +129,54 @@ const active = (n: string) => (nav === n ? 'active' : undefined);
 <slot />
 </main>
 
-{s.credentials.length > 0 && (
-  <aside class="press" aria-label="Company details">
-    <span class="press-label">Registered &amp; findable</span>
-    <ul class="press-list">
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="/assets/logo-dark.png" alt={s.name} width="890" height="370" loading="lazy">
+      <p>Glaziers, glass manufacturers and locksmiths in {s.locality}, covering Greater Manchester and Cheshire for domestic, commercial and trade customers.</p>
       {s.credentials.map((c) => (
-        <li>
-          <a href={c.url} target="_blank" rel="noopener" title={c.name}>
-            {c.image
-              ? <img src={c.image} alt={c.name} loading="lazy" />
-              : <>{c.name} ↗</>}
-          </a>
-        </li>
+        <a class="foot-cred" href={c.url} target="_blank" rel="noopener">
+          {c.image ? <img src={c.image} alt={c.name} width="320" height="116" loading="lazy"> : c.name}
+        </a>
       ))}
-    </ul>
-  </aside>
-)}
-
-<!-- FOOTER -->
-<footer>
-  <p class="foot-addr">{s.region} &amp; Cheshire</p>
-  <img class="foot-logo" src="./assets/logo.png" alt={s.name} width="551" height="248" loading="lazy" />
-  <p class="foot-strap">{s.strapline}</p>
-
-  <div class="foot-calls">
-    <a class="foot-call" href={telHref(s.phone)}>
-      <span class="fc-lbl">Office</span><span class="fc-num">{s.phone}</span>
-    </a>
-    <a class="foot-call foot-call--urgent" href={telHref(s.emergencyPhone)}>
-      <span class="fc-lbl">24hr emergency</span><span class="fc-num">{s.emergencyPhone}</span>
-    </a>
+    </div>
+    <div>
+      <h2 class="foot-h">Services</h2>
+      <ul class="foot-list">
+        {services.map((sv) => <li><a href={`/${sv.slug}/`}>{sv.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Get in touch</h2>
+      <ul class="foot-list foot-contact">
+        <li><span>24/7 emergency</span><a href={telHref(s.emergencyPhone)} data-line="emergency">{s.emergencyPhone}</a></li>
+        <li><span>Office</span><a href={telHref(s.phone)} data-line="office">{s.phone}</a></li>
+        {s.whatsapp && <li><span>WhatsApp</span><a href={waHref(s.whatsapp)} target="_blank" rel="noopener">Message us</a></li>}
+        {s.email && <li><span>Email</span><a href={`mailto:${s.email}`}>{s.email}</a></li>}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Where we work</h2>
+      <p class="foot-area"><Icon name="pin" />{[s.street, s.locality, s.postcode].filter(Boolean).join(', ')}</p>
+      <p class="foot-small">{s.areas.join(' · ')}</p>
+      <p class="foot-social">
+        {s.instagram && <a href={s.instagram} target="_blank" rel="noopener">Instagram</a>}
+        {s.facebook && <a href={s.facebook} target="_blank" rel="noopener">Facebook</a>}
+      </p>
+    </div>
   </div>
-
-  <nav class="foot-nav">
-    <a href="./">Home</a>
-    <a href="./services.html">Services</a>
-    <a href="./emergency.html">Emergency</a>
-    <a href="./work.html">Our work</a>
-    <a href="./faq.html">FAQs</a>
-    <a href="./quote.html">Get a quote</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-  <div class="socials">
-    {s.email
-      ? <a href={`mailto:${s.email}`}>Email</a>
-      : <a href="./contact.html">Enquiry form</a>}
-    {s.facebook && <a href={s.facebook} target="_blank" rel="noopener">Facebook</a>}
-    {s.instagram && <a href={s.instagram} target="_blank" rel="noopener">Instagram</a>}
-  </div>
-  <div class="small">
-    © {year} {s.legalName}
-    {s.street && s.postcode
-      ? ` · ${s.street}, ${s.locality} ${s.postcode}`
-      : ` · Covering ${s.region} & Cheshire`}
-    {s.companyNumber && ` · Registered in England & Wales no. ${s.companyNumber}`}
+  <div class="wrap foot-base">
+    <p>© {year} {s.legalName}{s.companyNumber && <> · Registered in England &amp; Wales no. {s.companyNumber}</>}</p>
+    <p><a href="/faq/">FAQ</a> · <a href="/contact/">Free quote</a></p>
   </div>
 </footer>
 
-<!-- Opening-hours data (read by the app script for the live open/closed status) -->
-<script is:inline set:html={`window.__CPG__=${JSON.stringify(hoursData(s))};`} />
-<script src="../scripts/app.ts"></script>
+<nav class="dock" aria-label="Contact us">
+  <a class="dock-sos" href={telHref(s.emergencyPhone)} data-line="emergency"><Icon name="phone" /><span>Call 24/7</span></a>
+  {s.whatsapp && <a href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>}
+  <a href="/contact/"><Icon name="quote" /><span>Free quote</span></a>
+</nav>
 
+<script src="../scripts/app.ts"></script>
 </body>
 </html>

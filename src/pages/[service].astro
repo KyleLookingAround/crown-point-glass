@@ -1,0 +1,150 @@
+---
+/**
+ * One page per service in content/services.yml, at /<slug>/ — the same
+ * addresses the old WordPress site used, so search rankings carry over.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import CallButtons from '../components/CallButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getSettings, getServices, getGallery, telHref, abs } from '../lib/site';
+import { pic, ogCopy } from '../lib/img';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((sv) => ({ params: { service: sv.slug }, props: { sv } }));
+}
+
+const { sv } = Astro.props as { sv: Awaited<ReturnType<typeof getServices>>[number] };
+const s = await getSettings();
+const services = await getServices();
+const gallery = await getGallery();
+const photos = gallery.photos.filter((p) => p.tags.some((t) => sv.photos.includes(t))).slice(0, 10);
+const hero = pic(sv.image, '(min-width: 900px) 50vw, 100vw');
+const others = services.filter((o) => o.slug !== sv.slug);
+const path = `/${sv.slug}/`;
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: sv.title,
+    description: sv.intro[0],
+    serviceType: sv.title,
+    url: abs(s, path),
+    provider: { '@id': `${s.url}#business` },
+    areaServed: s.areas.map((a) => ({ '@type': 'Place', name: a })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: s.url },
+      { '@type': 'ListItem', position: 2, name: sv.title, item: abs(s, path) },
+    ],
+  },
+];
+---
+<Base
+  title={`${sv.seoTitle} | ${s.name}`}
+  description={`${sv.card} ${s.name}, ${s.locality} — free quotes across Greater Manchester & Cheshire.`}
+  path={path}
+  ld={ld}
+  image={abs(s, ogCopy(sv.image))}
+>
+  <section class={`page-hero${sv.emergency ? ' page-hero-sos' : ''}`}>
+    <div class="wrap page-hero-grid">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/#services">Services</a></nav>
+        <p class="kicker"><Icon name={sv.icon} />{sv.kicker}</p>
+        <h1 class="h1">{sv.heading}</h1>
+        <p class="hero-tag">{sv.intro[0]}</p>
+        {sv.emergency ? (
+          <a class="sos-card sos-card-wide" href={telHref(s.emergencyPhone)} data-line="emergency" data-place="emergency hero">
+            <span class="sos-q">Ring the 24 hour line now</span>
+            <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
+            <span class="sos-meta">Day or night · {s.response.toLowerCase()} · or the office on {s.phone}</span>
+          </a>
+        ) : <CallButtons place="service hero" />}
+      </div>
+      <div class="page-hero-img"><img {...hero} alt="" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 class="h3">{sv.title}</h2>
+        {sv.intro.slice(1).map((p) => <p>{p}</p>)}
+        <p>{sv.why}</p>
+      </div>
+      {sv.whileYouWait.length > 0 && (
+        <aside class="wait">
+          <h2 class="h3">While you wait for us</h2>
+          <ol>{sv.whileYouWait.map((w) => <li>{w}</li>)}</ol>
+        </aside>
+      )}
+      {sv.includes.length > 0 && !sv.whileYouWait.length && (
+        <aside class="includes">
+          <h2 class="kicker">What we cover</h2>
+          <ul>{sv.includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  {sv.cards.length > 0 && (
+    <section class="section section-tint">
+      <div class="wrap">
+        <header class="sec-head"><p class="kicker">What we do</p><h2 class="h2">Our {sv.title.toLowerCase()} services</h2></header>
+        <div class="cards">
+          {sv.cards.map((c, i) => (
+            <article class="card">
+              <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {sv.features.length > 0 && (
+    <section class="section">
+      <div class="wrap"><div class="features">
+        {sv.features.map((f) => (
+          <div class="feature"><Icon name="shield" /><h3>{f.title}</h3><p>{f.body}</p></div>
+        ))}
+      </div></div>
+    </section>
+  )}
+
+  {photos.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <header class="sec-head sec-head-row">
+          <div><p class="kicker">Recent jobs</p><h2 class="h2">Our work</h2></div>
+          <a class="link" href="/gallery/">See the full gallery <Icon name="arrow" /></a>
+        </header>
+        <Gallery photos={photos} layout="strip" />
+      </div>
+    </section>
+  )}
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <header class="sec-head"><p class="kicker">Also from Crown Point</p><h2 class="h2">Everything for windows, doors &amp; glass</h2></header>
+      <div class="mini-grid">
+        {others.map((o) => (
+          <a class={`mini${o.emergency ? ' mini-sos' : ''}`} href={`/${o.slug}/`}>
+            <Icon name={o.icon} /><span><strong>{o.title}</strong>{o.card}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={sv.emergency ? 'Not an emergency? Get a free quote.' : `Get your free ${sv.navLabel.toLowerCase()} quote.`} />
+</Base>

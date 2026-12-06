@@ -1,12 +1,13 @@
 # Sveltia CMS configuration — maps the site's content files to edit forms.
 # Docs: https://github.com/sveltia/sveltia-cms
+# Keep these fields in step with the schemas in src/content.config.ts.
 backend:
   name: github
   repo: kylelookingaround/crown-point-glass
   branch: main
 
-media_folder: public/assets   # where uploaded photos land in the repo
-public_folder: /assets        # how the content files refer to them
+media_folder: public/assets/photos   # uploaded photos land here
+public_folder: /assets/photos        # …and are referred to like this
 
 site_url: https://crownpointglass.co.uk/
 display_url: https://crownpointglass.co.uk/
@@ -16,276 +17,191 @@ collections:
     label: The Site
     files:
 
-      # ── Business settings ─────────────────────────────────────────
+      # ── Business details ─────────────────────────────────────────
       - name: settings
-        label: "Business details (contact, hours, coverage)"
+        label: "Business details (numbers, email, areas)"
         file: content/settings.yml
         fields:
-          - { name: url, label: "Site address", hint: "The published web address — only change this when moving to a custom domain.", widget: string }
+          - { name: url, label: "Site address", widget: string }
           - { name: name, label: "Trading name", widget: string }
           - { name: legalName, label: "Registered company name", widget: string }
-          - { name: description, label: "One-line description (search results & link previews)", widget: text }
-          - { name: strapline, label: "Strapline", widget: string }
-
+          - { name: description, label: "Description (Google results & link previews)", widget: text }
           - { name: phone, label: "Office phone", widget: string }
-          - { name: emergencyPhone, label: "24hr emergency phone", hint: "Shown in the amber bar at the top of every page.", widget: string }
-          - { name: email, label: "Email", hint: "Leave blank to advertise no inbox — enquiry links then point at the contact form instead.", required: false, widget: string }
-          - { name: formEndpoint, label: "Enquiry form endpoint", hint: "Paste the URL from a form service (Formspree, Web3Forms, Basin…) to make the contact form send. While it's blank the contact page shows the phone numbers instead.", required: false, widget: string }
-
-          - { name: street, label: "Street", hint: "Leave blank if you don't publish an address — the footer, map and Google listing all adapt automatically.", required: false, widget: string }
-          - { name: postcode, label: "Postcode", required: false, widget: string }
-          - { name: locality, label: "Town / city", widget: string }
+          - { name: emergencyPhone, label: "24/7 emergency phone", hint: "Shown in the gold bar on every page and the phone call button.", widget: string }
+          - { name: whatsapp, label: "WhatsApp number", hint: "Leave blank to hide every WhatsApp button.", required: false, widget: string }
+          - { name: email, label: "Email", required: false, widget: string }
+          - { name: formEndpoint, label: "Form service endpoint (optional)", hint: "e.g. a Formspree URL. Blank = the quote form opens email/WhatsApp with the message written out.", required: false, widget: string }
+          - { name: street, label: "Street (optional)", hint: "Leave blank to show the town only.", required: false, widget: string }
+          - { name: postcode, label: "Postcode (optional)", required: false, widget: string }
+          - { name: locality, label: "Town", widget: string }
           - { name: region, label: "Region", widget: string }
           - { name: country, label: "Country code", widget: string, default: "GB" }
-          - { name: mapArea, label: "Map centres on", hint: "Used when no street address is published, e.g. \"Manchester, UK\".", required: false, widget: string }
           - { name: companyNumber, label: "Company number", required: false, widget: string }
-
           - { name: areasIntro, label: "Coverage — intro line", widget: text }
-          - { name: areas, label: "Areas covered", hint: "Shown as pills on the home page.", widget: list, field: { name: area, label: Area, widget: string } }
-
+          - { name: areas, label: "Areas covered", widget: list, field: { name: area, label: Area, widget: string } }
           - { name: facebook, label: "Facebook URL", required: false, widget: string }
           - { name: instagram, label: "Instagram URL", required: false, widget: string }
           - { name: instagramHandle, label: "Instagram handle", required: false, widget: string }
-          - { name: previewImage, label: "Link-preview image (1200×630)", widget: image }
-
-          - name: hours
-            label: "Office opening hours"
-            hint: "One row per day or block of days. This drives the hours table, the live open/closed pill and the Google listing — you only edit it here. The 24hr emergency line is separate and always on."
-            widget: list
-            summary: "{{fields.fromDay}}{{fields.toDay}} {{fields.open}}-{{fields.close}}"
-            fields:
-              - name: fromDay
-                label: "Day (or first day of a block)"
-                widget: select
-                options:
-                  - { label: Monday, value: Mo }
-                  - { label: Tuesday, value: Tu }
-                  - { label: Wednesday, value: We }
-                  - { label: Thursday, value: Th }
-                  - { label: Friday, value: Fr }
-                  - { label: Saturday, value: Sa }
-                  - { label: Sunday, value: Su }
-              - name: toDay
-                label: "Last day of the block (leave blank for a single day)"
-                required: false
-                widget: select
-                options:
-                  - { label: Monday, value: Mo }
-                  - { label: Tuesday, value: Tu }
-                  - { label: Wednesday, value: We }
-                  - { label: Thursday, value: Th }
-                  - { label: Friday, value: Fr }
-                  - { label: Saturday, value: Sa }
-                  - { label: Sunday, value: Su }
-              - { name: closed, label: "Closed this day", widget: boolean, default: false, required: false }
-              - { name: open, label: "Opens (24-hour, e.g. 08:00)", required: false, widget: string }
-              - { name: close, label: "Closes (24-hour, e.g. 17:00)", required: false, widget: string }
-
-          - { name: emergencyNote, label: "Out-of-hours note (shown under the hours table)", widget: text }
-
+          - { name: previewImage, label: "Link-preview photo", hint: "Shown when the site is shared on WhatsApp/Facebook. Any photo — it's cropped automatically.", widget: image }
+          - { name: goatcounter, label: "GoatCounter site code (visitor stats)", hint: "The 'xyz' in xyz.goatcounter.com. Blank switches stats off.", required: false, widget: string }
+          - { name: starReviewsId, label: "Star Reviews widget id", hint: "Blank hides the reviews section.", required: false, widget: string }
+          - { name: guarantee, label: "Guarantee (short)", widget: string }
+          - { name: response, label: "Emergency response promise (short)", widget: string }
           - name: credentials
-            label: "Registrations & listings strip"
+            label: "Accreditations"
             widget: list
-            summary: "{{fields.name}}"
             fields:
               - { name: name, label: Name, widget: string }
               - { name: url, label: Link, widget: string }
-              - { name: image, label: "Badge image (optional)", hint: "Shown instead of the text — e.g. the Assure logo.", required: false, widget: image }
+              - { name: image, label: "Logo (optional)", widget: image, required: false }
 
-      # ── Home page ─────────────────────────────────────────────────
+      # ── Home page ────────────────────────────────────────────────
       - name: home
         label: "Home page"
         file: content/home.yml
         fields:
-          - { name: eyebrow, label: "Small line above the headline", widget: string }
-          - name: headline
-            label: "Headline (three lines — the middle one is highlighted)"
+          - name: hero
+            label: "Top of the page"
             widget: object
             fields:
-              - { name: line1, label: "Line 1", widget: string }
-              - { name: line2, label: "Line 2 (highlighted)", widget: string }
-              - { name: line3, label: "Line 3", widget: string }
-          - { name: tagline, label: "Intro paragraph", widget: text }
-          - { name: marquee, label: "Scrolling capability strip", widget: list, field: { name: item, label: Item, widget: string } }
-
+              - { name: kicker, label: "Small line above the headline", widget: string }
+              - { name: line1, label: "Headline line 1", widget: string }
+              - { name: line2, label: "Headline line 2", widget: string }
+              - { name: line3, label: "Headline line 3 (in the black box)", widget: string }
+              - { name: tagline, label: "Paragraph", widget: text }
+              - { name: image, label: "Photo", widget: image }
+              - { name: imageAlt, label: "Photo description (for screen readers)", widget: string }
+          - name: proof
+            label: "Four proof points"
+            widget: list
+            max: 4
+            fields:
+              - { name: big, label: "Big word", widget: string }
+              - { name: label, label: "Line underneath", widget: string }
+          - { name: servicesHeading, label: "Services heading", widget: string }
+          - { name: servicesLede, label: "Services intro", widget: text }
           - name: emergency
             label: "Emergency band"
             widget: object
             fields:
-              - { name: label, label: "Small label", widget: string }
-              - { name: headline, label: "Headline", widget: string }
-              - { name: body, label: "Paragraph", widget: text }
-              - { name: cta, label: "Link text", widget: string }
-
-          - name: story
-            label: "About section"
+              - { name: kicker, label: "Small line", widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Paragraph, widget: text }
+          - name: works
+            label: "Our works section"
             widget: object
             fields:
-              - { name: label, label: "Section label", widget: string }
-              - { name: heading, label: "Heading", widget: string }
-              - { name: lede, label: "Opening line", widget: text }
-              - { name: paragraphs, label: "Paragraphs", widget: list, field: { name: p, label: Paragraph, widget: text } }
-              - { name: signature, label: "Sign-off", widget: string }
-
-          - name: inside
-            label: "What we do — exactly three cards"
-            widget: list
-            max: 3
-            min: 3
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: body, label: Body, widget: text }
-
+              - { name: kicker, label: "Small line", widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: image, label: "Main photo", widget: image }
+              - { name: imageAlt, label: "Main photo description", widget: string }
+              - { name: image2, label: "Second photo", widget: image }
+              - { name: image2Alt, label: "Second photo description", widget: string }
           - name: sectors
             label: "Who we work for"
             widget: list
-            summary: "{{fields.name}}"
             fields:
-              - { name: category, label: "Category chip", widget: string }
               - { name: name, label: Name, widget: string }
-              - { name: url, label: Link, required: false, widget: string }
-              - { name: body, label: Body, widget: text }
-
-          - name: quote
-            label: "Quote band"
+              - { name: body, label: Description, widget: text }
+          - name: why
+            label: "Why Crown Point"
             widget: object
             fields:
-              - { name: text, label: "The line", widget: text }
-              - { name: by, label: "Attribution", widget: string }
-              - { name: image, label: "Background image", widget: image }
-
-          - name: coverage
-            label: "Coverage panel"
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - { name: reviewsHeading, label: "Reviews heading", widget: string }
+          - name: cta
+            label: "Closing band"
             widget: object
             fields:
-              - { name: image, label: "Image", widget: image }
-              - { name: caption, label: "Caption", widget: text }
-              - { name: blurb, label: "Opening line", widget: text }
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Paragraph, widget: text }
 
-          - name: callback
-            label: "Callback strip"
-            widget: object
-            fields:
-              - { name: blurb, label: "Blurb", widget: text }
-              - { name: action, label: "Form endpoint (optional — blank uses email)", required: false, widget: string }
-              - { name: fieldName, label: "Form field name", required: false, widget: string, default: "email" }
-
-          - name: community
-            label: "Call-to-action band"
-            widget: object
-            fields:
-              - { name: blurb, label: "Blurb", widget: text }
-
-      # ── Services ──────────────────────────────────────────────────
+      # ── Services ─────────────────────────────────────────────────
       - name: services
-        label: "Services page"
+        label: "Services (one page each)"
         file: content/services.yml
         fields:
-          - { name: intro, label: "Intro", widget: text }
-          - { name: note, label: "Note under the intro", widget: string }
           - name: services
-            label: "Services"
+            label: Services
             widget: list
             summary: "{{fields.title}}"
             fields:
-              - name: icon
-                label: "Icon"
-                widget: select
-                options: [window, door, shield, pane, lock, van, mirror, shop]
+              - { name: slug, label: "Web address", hint: "crownpointglass.co.uk/<this>/ — changing it breaks old links.", widget: string }
+              - { name: navLabel, label: "Menu label", widget: string }
               - { name: title, label: Title, widget: string }
-              - { name: body, label: Body, widget: text }
-              - { name: points, label: "Bullet points", widget: list, field: { name: point, label: Point, widget: string } }
+              - { name: icon, label: Icon, widget: select, options: [emergency, window, repair, glass, factory, stair, lock] }
+              - { name: emergency, label: "Emergency service (gold styling)", widget: boolean, default: false, required: false }
+              - { name: card, label: "Short description (cards & Google)", widget: text }
+              - { name: image, label: Photo, widget: image }
+              - { name: kicker, label: "Small line above heading", widget: string }
+              - { name: heading, label: "Page heading", widget: string }
+              - { name: seoTitle, label: "Browser tab / Google title", widget: string }
+              - { name: intro, label: "Intro paragraphs", widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: includes, label: "What we cover (ticked list)", widget: list, required: false, field: { name: i, label: Item, widget: string } }
+              - name: cards
+                label: "Service cards"
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: body, label: Text, widget: text }
+              - name: features
+                label: "Four reasons"
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: body, label: Text, widget: text }
+              - { name: why, label: "Why choose us paragraph", widget: text }
+              - { name: photos, label: "Gallery tags to show", widget: select, multiple: true, options: [windows, doors, bifolds, balustrades, commercial, works, emergency], required: false }
+              - { name: whileYouWait, label: "While you wait (safety tips)", widget: list, required: false, field: { name: w, label: Tip, widget: string } }
 
-      # ── Emergency ─────────────────────────────────────────────────
-      - name: emergency
-        label: "Emergency page"
-        file: content/emergency.yml
-        fields:
-          - { name: intro, label: "Intro", widget: text }
-          - { name: promise, label: "Response promise", widget: string }
-          - name: callouts
-            label: "What we come out to"
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: body, label: Body, widget: text }
-          - name: steps
-            label: "How a call-out goes"
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: body, label: Body, widget: text }
-          - name: notes
-            label: "Practical notes"
-            widget: list
-            summary: "{{fields.label}}"
-            fields:
-              - { name: label, label: Label, widget: string }
-              - { name: body, label: Body, widget: text }
-
-      # ── Our work ──────────────────────────────────────────────────
+      # ── Gallery ──────────────────────────────────────────────────
       - name: gallery
         label: "Our work (photos)"
         file: content/gallery.yml
         fields:
           - { name: intro, label: "Intro", widget: text }
           - name: photos
-            label: "Photos"
-            hint: "The first six also appear on the home page."
+            label: Photos
+            hint: "The first eight also show on the home page."
             widget: list
             summary: "{{fields.caption}}"
             fields:
               - { name: src, label: Photo, widget: image }
-              - { name: caption, label: Caption, widget: string }
+              - { name: caption, label: "Caption (also read out to screen-reader users)", widget: string }
+              - { name: tags, label: Tags, widget: select, multiple: true, options: [windows, doors, bifolds, balustrades, commercial, works, emergency] }
 
-      # ── Get a quote ───────────────────────────────────────────────
-      - name: quote
-        label: "Get a quote page"
-        file: content/quote.yml
-        fields:
-          - { name: intro, label: "Intro", widget: text }
-          - name: quoteTypes
-            label: "What we can price"
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: body, label: Body, widget: text }
-          - { name: checklist, label: "What to send us", widget: list, field: { name: item, label: Item, widget: string } }
-          - { name: promise, label: "Response promise", widget: text }
-
-      # ── FAQs ──────────────────────────────────────────────────────
+      # ── FAQ ──────────────────────────────────────────────────────
       - name: faq
-        label: "FAQ page"
+        label: "FAQ"
         file: content/faq.yml
         fields:
-          - { name: intro, label: "Intro", widget: text }
+          - { name: intro, label: Intro, widget: text }
           - name: groups
-            label: "Question groups"
+            label: Groups
             widget: list
             summary: "{{fields.title}}"
             fields:
-              - { name: title, label: "Group heading", widget: string }
+              - { name: title, label: "Group title", widget: string }
               - name: questions
-                label: "Questions"
+                label: Questions
                 widget: list
                 summary: "{{fields.q}}"
                 fields:
                   - { name: q, label: Question, widget: string }
                   - { name: a, label: Answer, widget: text }
 
-      # ── Contact ───────────────────────────────────────────────────
+      # ── Contact ──────────────────────────────────────────────────
       - name: contact
-        label: "Contact page"
+        label: "Contact / free quote page"
         file: content/contact.yml
         fields:
-          - { name: intro, label: "Intro", widget: text }
-          - { name: formTitle, label: "Form section label", widget: string }
-          - { name: formNote, label: "Note under the form", widget: text }
-          - { name: asideTitle, label: "Side panel heading", widget: string }
-          - { name: asideBody, label: "Side panel text", widget: text }
-          - { name: submitLabel, label: "Submit button label", widget: string }
-          - { name: noFormNote, label: "Shown while the form endpoint is blank", widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: formHeading, label: "Form heading", widget: string }
+          - { name: formNote, label: "Form note", widget: text }
+          - { name: needs, label: "'What do you need?' choices", widget: list, field: { name: n, label: Choice, widget: string } }
+          - { name: checklist, label: "Handy to have ready", widget: list, field: { name: c, label: Item, widget: string } }

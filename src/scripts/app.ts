@@ -1,148 +1,131 @@
 /* Crown Point Glass — progressive enhancement.
-   The site works fully without this file; it just adds live touches:
-   1) a real "open now / closed" status from the hours in content/settings.yml
-   2) keyboard support for the burger menu and the work lightbox
-   3) a small window pane that fills as you scroll                        */
+   Every page works without this file: the phone numbers, menu, gallery and
+   photo viewer are plain HTML and CSS. This adds the extras: the swipeable
+   photo viewer, gallery filters, the quote form's email/WhatsApp hand-off,
+   reviews that load only when scrolled to, and visitor stats events. */
+import { wireViewer } from './viewer';
+import { wireAnalytics, trackQuote } from './analytics';
 
-type HoursData = { tz?: string; days?: Record<number, [number, number][]> };
-declare global {
-  interface Window { __CPG__?: HoursData }
-}
-
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- 1) live open / closed status ---------- */
-// Note: this reflects the office/works hours only. The emergency line runs
-// 24/7 and is never gated on this.
-const WEEKDAY: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-const DAY_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-function fmtTime(mins: number): string {
-  let h = Math.floor(mins / 60);
-  const m = mins % 60;
-  const ap = h >= 12 ? 'pm' : 'am';
-  h = h % 12 || 12;
-  return m ? `${h}:${String(m).padStart(2, '0')}${ap}` : `${h}${ap}`;
-}
-
-function nowInLondon(tz: string) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
-  }).formatToParts(new Date());
-  const get = (t: string) => parts.find((p) => p.type === t)?.value;
-  const day = WEEKDAY[get('weekday') ?? ''] ?? new Date().getDay();
-  let hour = parseInt(get('hour') ?? '0', 10);
-  if (hour === 24) hour = 0;
-  return { day, mins: hour * 60 + parseInt(get('minute') ?? '0', 10) };
-}
-
-function computeStatus(data: HoursData) {
-  const days = data.days || {};
-  const { day, mins } = nowInLondon(data.tz || 'Europe/London');
-
-  for (const [o, c] of (days[day] || [])) {
-    if (mins >= o && mins < c) {
-      const left = c - mins;
-      return left <= 30
-        ? { state: 'soon', main: 'Office closing soon', sub: `til ${fmtTime(c)}` }
-        : { state: 'open', main: 'Office open now', sub: `til ${fmtTime(c)}` };
-    }
-  }
-  // closed — find the next opening within the week
-  for (let off = 0; off < 8; off++) {
-    const d = (day + off) % 7;
-    for (const [o] of (days[d] || []).slice().sort((a, b) => a[0] - b[0])) {
-      if (off === 0 && o <= mins) continue;
-      const when = off === 0 ? fmtTime(o) : off === 1 ? `tomorrow ${fmtTime(o)}` : `${DAY_NAME[d]} ${fmtTime(o)}`;
-      return { state: 'closed', main: 'Office closed', sub: `opens ${when} · 24hr line open` };
-    }
-  }
-  return { state: 'closed', main: 'Office closed', sub: '24hr emergency line open' };
-}
-
-function paintStatus() {
-  const data = window.__CPG__;
-  const nodes = document.querySelectorAll<HTMLElement>('[data-open-status]');
-  if (!data || !nodes.length) return;
-  const s = computeStatus(data);
-  nodes.forEach((el) => {
-    el.dataset.state = s.state;
-    const main = el.querySelector('.status-text');
-    const sub = el.querySelector('.of-sub');
-    if (main) main.textContent = s.main;
-    if (sub) sub.textContent = s.sub;
-    el.setAttribute('title', `${s.main}${s.sub ? ' · ' + s.sub : ''}`);
-  });
-}
-
-/* ---------- 2) keyboard support ---------- */
-function wireBurger() {
-  const burger = document.querySelector<HTMLElement>('.burger');
-  const toggle = document.getElementById('nav-toggle') as HTMLInputElement | null;
-  if (!burger || !toggle) return;
-  const sync = () => burger.setAttribute('aria-expanded', String(toggle.checked));
-  burger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.checked = !toggle.checked; sync(); }
-  });
-  toggle.addEventListener('change', sync);
-  document.querySelectorAll('.topbar nav a').forEach((a) =>
-    a.addEventListener('click', () => { toggle.checked = false; sync(); }));
-}
-
-function wireLightbox() {
-  const go = (sel: string, box: Element) => {
-    const a = box.querySelector(sel);
-    const href = a?.getAttribute('href');
-    if (href) location.href = href;
+/* ---------- gallery filters ---------- */
+function wireFilters() {
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-filter-grid]');
+  if (!bar || !grid) return;
+  bar.hidden = false;
+  const tiles = [...grid.querySelectorAll<HTMLElement>('[data-tags]')];
+  const apply = (tag: string) => {
+    bar.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
+    tiles.forEach((t) => { t.hidden = tag !== 'all' && !(t.dataset.tags || '').split(' ').includes(tag); });
   };
-  document.addEventListener('keydown', (e) => {
-    const box = document.querySelector('.lightbox:target');
-    if (!box) return;
-    if (e.key === 'Escape') go('.lb-close', box);
-    else if (e.key === 'ArrowLeft') go('.lb-prev', box);
-    else if (e.key === 'ArrowRight') go('.lb-next', box);
-  });
-  // move focus to the open lightbox's close button for keyboard users
-  addEventListener('hashchange', () => {
-    const box = document.querySelector('.lightbox:target');
-    if (box) box.querySelector<HTMLElement>('.lb-close')?.focus();
+  bar.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-tag]');
+    if (b) apply(b.dataset.tag!);
   });
 }
 
-/* ---------- 3) scroll-fill window pane ---------- */
-function buildScrollPane() {
-  if (reduceMotion) return;
-  const el = document.createElement('div');
-  el.className = 'scroll-pane';
-  el.setAttribute('aria-hidden', 'true');
-  el.innerHTML =
-    '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><clipPath id="cpgPane"><rect x="9" y="7" width="30" height="34" rx="2"/></clipPath></defs>' +
-    '<rect class="pane-fill" x="9" y="41" width="30" height="0" fill="#40c0d0" clip-path="url(#cpgPane)"/>' +
-    '<rect x="9" y="7" width="30" height="34" rx="2" fill="none" stroke="#0f2233" stroke-width="3"/>' +
-    '<path d="M24 7v34M9 24h30" stroke="#0f2233" stroke-width="3"/>' +
-    '</svg>';
-  document.body.appendChild(el);
-  const fill = el.querySelector('.pane-fill')!;
-  const TOP = 7, H = 34;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
-    fill.setAttribute('y', (TOP + H * (1 - p)).toFixed(1));
-    fill.setAttribute('height', (H * p).toFixed(1));
-    el.classList.toggle('is-on', doc.scrollTop > 140);
+/* ---------- quote form ----------
+   With a form endpoint set, the form posts to it in the background. Without
+   one, it writes the enquiry out and opens the customer's email app or
+   WhatsApp with it ready to send. */
+function wireQuote() {
+  const form = document.querySelector<HTMLFormElement>('[data-quote]');
+  if (!form) return;
+  form.querySelectorAll<HTMLElement>('[data-needs-js]').forEach((el) => { el.hidden = false; });
+  const done = form.querySelector<HTMLElement>('[data-done]');
+  const fail = form.querySelector<HTMLElement>('[data-fail]');
+
+  const message = (f: FormData) => {
+    const v = (k: string) => String(f.get(k) || '').trim();
+    const lines = [
+      'Hi Crown Point Glass,', '',
+      `I'd like a quote for: ${v('need') || 'not sure yet'}`,
+      v('message') && `\n${v('message')}\n`,
+      `Name: ${v('name')}`,
+      v('phone') && `Phone: ${v('phone')}`,
+      v('email') && `Email: ${v('email')}`,
+      v('postcode') && `Postcode: ${v('postcode')}`,
+    ].filter(Boolean);
+    return { need: v('need'), text: lines.join('\n') };
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update, { passive: true });
-  update();
+
+  form.addEventListener('submit', async (e) => {
+    const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value || 'email';
+    const f = new FormData(form);
+    const { need, text } = message(f);
+    if (fail) fail.hidden = true;
+
+    if (form.dataset.endpoint) {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.dataset.endpoint, { method: 'POST', body: f, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        trackQuote(need, 'form');
+        form.reset();
+        if (done) { done.hidden = false; done.focus(); }
+      } catch {
+        if (fail) fail.hidden = false;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+      return;
+    }
+
+    e.preventDefault();
+    trackQuote(need, via);
+    if (via === 'whatsapp' && form.dataset.whatsapp) {
+      window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    } else {
+      const subject = `Quote request: ${need || 'enquiry'}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    }
+    if (done) { done.hidden = false; }
+  });
 }
 
-/* ---------- boot ---------- */
-paintStatus();
-setInterval(paintStatus, 60000);
-wireBurger();
-wireLightbox();
-buildScrollPane();
+/* ---------- reviews ----------
+   The section stays hidden unless the third-party widget actually renders,
+   so a blocked or broken widget never leaves an empty "What our customers
+   say" heading. The script loads once the page has settled. */
+function wireReviews() {
+  const box = document.querySelector<HTMLElement>('[data-reviews]');
+  const section = box?.closest<HTMLElement>('section');
+  if (!box || !section) return;
+  new MutationObserver((_, mo) => {
+    if (box.querySelector('iframe, [class*="review"]')) { section.hidden = false; mo.disconnect(); }
+  }).observe(box, { childList: true, subtree: true });
+  const load = () => {
+    const s = document.createElement('script');
+    s.src = `https://reviews.starreviews.co.uk/js/v2/embed.js?id=${box.dataset.reviews}`;
+    s.defer = true;
+    box.append(s);
+  };
+  if (document.readyState === 'complete') setTimeout(load, 300);
+  else addEventListener('load', () => setTimeout(load, 300), { once: true });
+}
+
+/* ---------- header: a hairline once you've scrolled ---------- */
+function wireHeader() {
+  const head = document.querySelector<HTMLElement>('.head');
+  if (!head) return;
+  const set = () => head.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', set, { passive: true });
+  set();
+}
+
+/* ---------- menu: close on Escape or when a link is chosen ---------- */
+function wireMenu() {
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  if (!menu) return;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
+}
+
+wireHeader();
+wireMenu();
+wireFilters();
+wireViewer();
+wireQuote();
+wireReviews();
+wireAnalytics();

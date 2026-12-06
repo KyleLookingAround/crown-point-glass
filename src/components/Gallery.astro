@@ -1,45 +1,47 @@
 ---
 /**
- * The photo grid. Two modes:
- *  - "lightbox" (the Photos page): each shot opens the CSS :target lightbox,
- *    with wrap-around prev/next arrows.
- *  - "teaser" (the home page): each shot links through to the Photos page,
- *    landing with that photo already open.
+ * Photo grid + lightbox. Pure CSS (:target) so photos open without JS;
+ * viewer.ts takes over with a swipeable full-screen viewer when it runs.
+ * Only one Gallery per page (the photo ids are page-wide).
  */
-interface Photo { src: string; caption: string }
+import { pic } from '../lib/img';
+
+interface Photo { src: string; caption: string; tags?: string[] }
 interface Props {
   photos: Photo[];
-  mode: 'lightbox' | 'teaser';
+  /** "grid": the gallery page · "strip": a sideways-scrolling row */
+  layout?: 'grid' | 'strip';
+  filter?: boolean;
 }
-
-const { photos, mode } = Astro.props;
+const { photos, layout = 'grid', filter = false } = Astro.props;
+const n = photos.length;
 const shots = photos.map((p, i) => ({
   ...p,
-  n: i + 1,
-  prev: ((i - 1 + photos.length) % photos.length) + 1,
-  next: ((i + 1) % photos.length) + 1,
+  i: i + 1,
+  prev: ((i - 1 + n) % n) + 1,
+  next: ((i + 1) % n) + 1,
+  thumb: pic(p.src, layout === 'strip' ? '(min-width: 900px) 22vw, 70vw' : '(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 50vw'),
+  big: pic(p.src, '94vw'),
 }));
-const shotHref = (n: number) => (mode === 'lightbox' ? `#shot-${n}` : `./photos.html#shot-${n}`);
 ---
-
-<div class="gallery-grid">
+<div class={`gallery gallery-${layout}`} data-filter-grid={filter ? '' : undefined}>
   {shots.map((p) => (
-    <a class="shot" id={mode === 'lightbox' ? `thumb-${p.n}` : undefined} href={shotHref(p.n)}>
-      <img src={p.src} alt={p.caption} loading="lazy">
+    <a class="shot" id={`thumb-${p.i}`} href={`#shot-${p.i}`} data-tags={(p.tags ?? []).join(' ')}>
+      <img {...p.thumb} alt="" loading="lazy" decoding="async">
       <span class="shot-cap">{p.caption}</span>
     </a>
   ))}
 </div>
 
-{mode === 'lightbox' && shots.map((p) => (
-  <div class="lightbox" id={`shot-${p.n}`} role="dialog" aria-label={p.caption}>
-    <a class="lb-backdrop" href={`#thumb-${p.n}`} aria-label="Close"></a>
+{shots.map((p) => (
+  <div class="lightbox" id={`shot-${p.i}`} role="dialog" aria-label={p.caption}>
+    <a class="lb-backdrop" href={`#thumb-${p.i}`} tabindex="-1" aria-label="Close"></a>
     <figure class="lb-figure">
-      <img src={p.src} alt={p.caption}>
-      <figcaption class="lb-cap">{p.caption}</figcaption>
+      <img {...p.big} alt={p.caption} loading="lazy" decoding="async">
+      <figcaption class="lb-cap"><span class="lb-count">{p.i} of {n}</span>{p.caption}</figcaption>
     </figure>
-    <a class="lb-nav lb-prev" href={`#shot-${p.prev}`} aria-label="Previous photo">‹</a>
-    <a class="lb-nav lb-next" href={`#shot-${p.next}`} aria-label="Next photo">›</a>
-    <a class="lb-close" href={`#thumb-${p.n}`} aria-label="Close">✕</a>
+    {n > 1 && <a class="lb-nav lb-prev" href={`#shot-${p.prev}`} aria-label="Previous photo">‹</a>}
+    {n > 1 && <a class="lb-nav lb-next" href={`#shot-${p.next}`} aria-label="Next photo">›</a>}
+    <a class="lb-close" href={`#thumb-${p.i}`} aria-label="Close">✕</a>
   </div>
 ))}

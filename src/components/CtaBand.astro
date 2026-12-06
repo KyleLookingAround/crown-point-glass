@@ -1,0 +1,27 @@
+---
+/** Closing band on every page: free quote + emergency number. */
+import Icon from './Icon.astro';
+import CallButtons from './CallButtons.astro';
+import { getSettings, telHref } from '../lib/site';
+interface Props { heading?: string; body?: string }
+const s = await getSettings();
+const {
+  heading = 'Get your free quote.',
+  body = "Tell us what you need — sizes, a photo, what's gone wrong — and we'll come back with honest advice and a price.",
+} = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="kicker">Free · No obligation</p>
+      <h2 class="h2">{heading}</h2>
+      <p class="lede">{body}</p>
+      <CallButtons place="closing band" />
+    </div>
+    <a class="sos-card" href={telHref(s.emergencyPhone)} data-line="emergency" data-place="closing band">
+      <span class="sos-q">Emergency? Don't wait — ring us</span>
+      <span class="sos-big"><Icon name="phone" />{s.emergencyPhone}</span>
+      <span class="sos-meta">24/7 · {s.response.toLowerCase()}</span>
+    </a>
+  </div>
+</section>

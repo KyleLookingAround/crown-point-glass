@@ -1,104 +1,87 @@
 # ════════════════════════════════════════════════════════════════════
 #  CROWN POINT GLASS · business settings
 #
-#  Everything here feeds the whole site: the header, the footer, the
-#  contact panel, the opening-hours table, the live open/closed pill and
-#  the Google listing (structured data). Change it once, here.
+#  Feeds every page: the header, the footer, the call buttons, the
+#  contact page and the Google listing (structured data). Change a
+#  number or address once, here, and it changes everywhere.
 #
-#  Most values below come from the previous crownpointglass.co.uk site.
-#  The few that weren't on the archived pages are marked CONFIRM.
+#  Facts below are from the business's current website and Instagram
+#  (checked December 2026).
 # ════════════════════════════════════════════════════════════════════
 
 url: https://crownpointglass.co.uk/
 name: Crown Point Glass
 legalName: Crown Point Glass Limited
-description: Glaziers, glass manufacturers and locksmiths covering Greater Manchester and Cheshire — window and door installation, glazing, balustrades and 24hr emergency boarding and repairs.
-strapline: Glass made, supplied and fitted.
+description: Glaziers, glass manufacturers and locksmiths in Denton, covering Greater Manchester and Cheshire. Window and door installation and repairs, glazing, balustrades, and a 24/7 emergency call-out on site within the hour.
 
 # ── Contact ────────────────────────────────────────────────────────
-# Both numbers are as advertised in the banner on the old site.
 phone: '0161 943 5424'
-emergencyPhone: '07726 353078'
-
-# The old site published no email address — enquiries went through a form.
-# Leave this blank to keep it that way: the site will show the contact form
-# and the phone numbers instead of any "email us" links. Fill it in only if
-# you actually want an inbox advertised.
-email: ''
+emergencyPhone: '07726 353 078'
+# WhatsApp goes to the emergency mobile. Leave blank to hide every
+# WhatsApp button.
+whatsapp: '07726 353 078'
+email: info@crownpointglass.com
 
 # ── Enquiry form ───────────────────────────────────────────────────
-# A static site can't process a form on its own, so the form needs an
-# endpoint from a form service (Formspree, Web3Forms, Basin, Getform…).
-# Paste the endpoint URL here and the contact form starts working.
-# While it's blank the contact page shows the phone numbers instead of a
-# form that would silently go nowhere.
+# Optional. Paste an endpoint from a form service (Formspree, Web3Forms,
+# Basin…) and the quote form posts straight to it. While it's blank the
+# form still works: it opens the customer's email app or WhatsApp with
+# their message written out, ready to send.
 formEndpoint: ''
 
 # ── Where we are ───────────────────────────────────────────────────
-# The business doesn't publish a street address — the old site showed only
-# phone numbers and a map of Manchester, which is normal for a mobile trade.
-# Leave street/postcode blank to keep it that way; the site then presents
-# itself as a service-area business (no address in the footer, no postal
-# address in the Google structured data) and the map centres on `mapArea`.
+# The works is in Denton. Leave street/postcode blank to publish the
+# town only (a service-area business); fill them in to show the full
+# address in the footer, the map and the Google listing.
 street: ''
 postcode: ''
-locality: Manchester
+locality: Denton
 region: Greater Manchester
 country: GB
-mapArea: Manchester, UK
 companyNumber: '14725550'
 
-# ── Where we work ──────────────────────────────────────────────────
-areasIntro: We cover Greater Manchester and Cheshire, with emergency boarding and repairs across the Manchester area around the clock.
+areasIntro: Based in Denton, covering the whole of Greater Manchester and Cheshire. The 24 hour emergency team reaches anywhere in the Manchester area within the hour.
 areas:
+  - Denton
   - Manchester
   - Stockport
-  - Denton
   - Tameside
-  - Trafford
+  - Ashton-under-Lyne
+  - Hyde
+  - Cheadle
   - Salford
+  - Trafford
   - Oldham
   - Rochdale
   - Bury
   - Bolton
   - Wigan
-  - Cheshire East
-  - Cheshire West
-  - Warrington
+  - Cheshire
 
 # ── Social ─────────────────────────────────────────────────────────
-# The old site linked a locksmith account (@cjllocksmith); this is the
-# business's own Instagram. The Facebook page still trades under a
-# different name — worth deciding which identity leads.
 facebook: https://www.facebook.com/secure24glazing/
 instagram: https://www.instagram.com/crownpointglass
 instagramHandle: '@crownpointglass'
-previewImage: /assets/share-card.png
 
-# ── Opening hours ──────────────────────────────────────────────────
-# ⚠ CONFIRM — placeholder office hours; the archived pages didn't list any.
-# They're set to 08:00–17:00 to line up with the emergency pricing on the
-# old site, which charges a call-out between 5pm and 8am.
-hours:
-  - fromDay: Mo
-    toDay: Fr
-    open: '08:00'
-    close: '17:00'
-  - fromDay: Sa
-    open: '09:00'
-    close: '13:00'
-  - fromDay: Su
-    closed: true
+# The picture shown when the site is shared on WhatsApp/Facebook.
+# Any photo works — a 1200×630 crop is made automatically.
+previewImage: /assets/photos/works-denton.jpg
 
-# The out-of-hours promise shown next to the hours table.
-emergencyNote: Emergency boarding and repairs run 24 hours a day, seven days a week — including when the office is shut. Call 07726 353078.
+# ── Visitor stats ──────────────────────────────────────────────────
+# GoatCounter site code (the "xyz" in xyz.goatcounter.com). Counts page
+# views plus calls, WhatsApps and quote requests. No cookies, so no
+# cookie banner. Leave blank to switch stats off.
+goatcounter: ''
 
-# ── Trust strip (shown above the footer) ───────────────────────────
+# ── Reviews ────────────────────────────────────────────────────────
+# The Star Reviews widget id the old site used. Leave blank to hide the
+# reviews section.
+starReviewsId: '1f20bba7a0b19c74df97d87d1a9e782a'
+
+# ── Credentials (shown in the trust strip and footer) ──────────────
+guarantee: 6 year insurance-backed guarantee
+response: On site within the hour
 credentials:
   - name: Assure Certified Installer
     url: https://www.assurecertification.co.uk/
-    image: /assets/assure-certified.png
-  - name: Companies House — Crown Point Glass Limited
-    url: https://find-and-update.company-information.service.gov.uk/company/14725550
-  - name: Find us on Facebook
-    url: https://www.facebook.com/secure24glazing/
+    image: /assets/assure-dark.png

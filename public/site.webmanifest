@@ -1,13 +1,14 @@
 {
   "name": "Crown Point Glass",
   "short_name": "Crown Point",
-  "description": "Glaziers and glass manufacturers covering Greater Manchester and Cheshire — with 24hr emergency board-up.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Glaziers, glass manufacturers and locksmiths in Denton — 24/7 emergency call-out.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f7f9",
-  "theme_color": "#0b1926",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
   "icons": [
-    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
