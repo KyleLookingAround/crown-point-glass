@@ -100,6 +100,7 @@ const services = defineCollection({
       kicker: z.string(),
       heading: z.string(),
       seoTitle: z.string(),
+      seoDescription: z.string().default(''),
       intro: z.array(z.string()).min(1),
       includes: z.array(z.string()).default([]),
       cards: z.array(titled).default([]),

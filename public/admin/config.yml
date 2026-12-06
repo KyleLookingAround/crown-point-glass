@@ -151,6 +151,7 @@ collections:
               - { name: kicker, label: "Small line above heading", widget: string }
               - { name: heading, label: "Page heading", widget: string }
               - { name: seoTitle, label: "Browser tab / Google title", widget: string }
+              - { name: seoDescription, label: "Google description (name the towns this page targets)", widget: text, required: false }
               - { name: intro, label: "Intro paragraphs", widget: list, field: { name: p, label: Paragraph, widget: text } }
               - { name: includes, label: "What we cover (ticked list)", widget: list, required: false, field: { name: i, label: Item, widget: string } }
               - name: cards

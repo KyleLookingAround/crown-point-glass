@@ -50,7 +50,7 @@ const ld = [
 ---
 <Base
   title={`${sv.seoTitle} | ${s.name}`}
-  description={`${sv.card} ${s.name}, ${s.locality}.`}
+  description={sv.seoDescription || `${sv.card} ${s.name}, ${s.locality}.`}
   path={path}
   ld={ld}
   image={abs(s, ogCopy(sv.image))}
@@ -142,6 +142,17 @@ const ld = [
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section areas section-grid">
+    <div class="wrap areas-inner">
+      <div>
+        <p class="label">Where we work</p>
+        <h2 class="h2">{sv.navLabel} across Greater Manchester and Cheshire</h2>
+        <p>{s.areasIntro}</p>
+      </div>
+      <ul class="chips">{s.areas.map((a) => <li>{a}</li>)}</ul>
     </div>
   </section>
 

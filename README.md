@@ -66,8 +66,9 @@ way: only add something the business has said or confirmed.
 |---|---|
 | Home page text | The live home page, plus lines from the emergency, contact and glass manufacturing pages |
 | The seven service pages | The matching live page for each (same web address) |
+| Page titles and descriptions | Reworded from the live site's, keeping the towns each page targets (Salford, Tameside, Stockport, Macclesfield) so search rankings carry over |
 | FAQ answers | Statements on the live service pages; nothing from the older site |
-| Areas (Denton, Stockport, Manchester, Cheadle, Oldham, Cheshire, Greater Manchester) | Named on the live site; Tameside from the Instagram hashtags |
+| Areas (Denton, Tameside, Stockport, Salford, Manchester, Macclesfield, Cheadle, Oldham, Cheshire, Greater Manchester) | Named in the live site's text and page titles |
 | Phone numbers, email, WhatsApp | The live site and Instagram |
 | Photos | The live site's gallery and pages. Captions only describe what's in the picture |
 | Company number 14725550 | Companies House |
