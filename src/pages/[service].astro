@@ -23,6 +23,8 @@ const gallery = await getGallery();
 const photos = gallery.photos.filter((p) => p.tags.some((t) => sv.photos.includes(t))).slice(0, 10);
 const hero = pic(sv.image, '(min-width: 900px) 50vw, 100vw');
 const others = services.filter((o) => o.slug !== sv.slug);
+// the photo's own gallery caption, shown on the measuring line above it
+const heroCaption = gallery.photos.find((p) => p.src === sv.image)?.caption;
 const path = `/${sv.slug}/`;
 
 const ld = [
@@ -68,7 +70,10 @@ const ld = [
           </a>
         ) : <CallButtons place="service hero" />}
       </div>
-      <div class="page-hero-img"><img {...hero} alt="" fetchpriority="high"></div>
+      <figure class="spec page-hero-img">
+        {heroCaption && <figcaption class="dim dim-h"><span class="label">{heroCaption}</span></figcaption>}
+        <img {...hero} alt="" fetchpriority="high">
+      </figure>
     </div>
   </section>
 
@@ -108,8 +113,8 @@ const ld = [
   {sv.features.length > 0 && (
     <section class="section">
       <div class="wrap"><div class="features">
-        {sv.features.map((f) => (
-          <div class="feature"><Icon name="shield" /><h3>{f.title}</h3><p>{f.body}</p></div>
+        {sv.features.map((f, i) => (
+          <div class="feature"><Icon name={['shield', 'clock', 'check', 'quote'][i % 4]} /><h3>{f.title}</h3><p>{f.body}</p></div>
         ))}
       </div></div>
     </section>

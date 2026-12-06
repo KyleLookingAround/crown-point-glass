@@ -30,6 +30,11 @@ const regular = services.filter((sv) => !sv.emergency);
         <a class="btn btn-ink btn-lg" href={telHref(s.emergencyPhone)} data-line="emergency"><Icon name="phone" />Call now</a>
         {s.whatsapp && <a class="btn btn-wa btn-lg" href={waHref(s.whatsapp)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp<span class="sr-only"> us (opens WhatsApp)</span></a>}
       </div>
+      {sos && sos.cards.length > 0 && (
+        <ul class="door-list">
+          {sos.cards.map((c) => <li><Icon name="check" />{c.title}</li>)}
+        </ul>
+      )}
     </div>
     <div class="door door-quote" data-place="hero">
       <p class="label">{h.hero.quote.kicker}</p>
@@ -48,8 +53,8 @@ const regular = services.filter((sv) => !sv.emergency);
 
   <section class="proof" aria-label="Why Crown Point">
     <div class="wrap proof-grid">
-      {h.proof.map((p) => (
-        <div class="proof-item"><strong>{p.big}</strong><span>{p.label}</span></div>
+      {h.proof.map((p, i) => (
+        <div class="proof-item"><Icon name={['clock', 'shield', 'check', 'quote'][i % 4]} /><strong>{p.big}</strong><span>{p.label}</span></div>
       ))}
       {s.credentials.filter((c) => c.image).slice(0, 1).map((c) => (
         <a class="proof-cred" href={c.url} target="_blank" rel="noopener"><img src={c.image} alt={c.name} width="320" height="116"></a>
